@@ -16,7 +16,7 @@ public class Engine
 
     private readonly List<Bomb> _bombs = [];
     private readonly List<Cell> _explosions = [];
-    
+
     private readonly Random _random;
     public bool IsGameOver { get; private set; }
 
@@ -76,8 +76,8 @@ public class Engine
     }
 
     public Player GetPlayer(int index) => _players[index];
-    
-    public void Move(int playerIndex, Direction direction)
+
+    public void MovePlayer(int playerIndex, Direction direction)
     {
         if (playerIndex < 0 || playerIndex >= _players.Count) return;
         if (IsGameOver) return;
@@ -124,17 +124,17 @@ public class Engine
 
         return _grid[x, y];
     }
-    
+
     public void PlantBomb(int playerIndex)
     {
         if (playerIndex < 0 || playerIndex >= _players.Count) return;
-    
+
         var player = _players[playerIndex];
         if (!player.IsAlive) return;
-    
+
         var activeBombs = _bombs.Count(bomb => bomb.OwnerId == player.Id);
         if (activeBombs >= player.MaxBombs) return;
-    
+
         var bomb = new Bomb
         {
             X = player.X,
@@ -142,11 +142,11 @@ public class Engine
             Radius = player.ExplosionRadius,
             OwnerId = player.Id
         };
-    
+
         _bombs.Add(bomb);
         _grid[bomb.X, bomb.Y] = CellType.Bomb;
     }
-    
+
     private void AddExplosion(int x, int y)
     {
         _explosions.Add(new Cell
@@ -156,14 +156,14 @@ public class Engine
             Type = CellType.Explosion,
             Tag = DateTime.Now
         });
-    
+
         _grid[x, y] = CellType.Explosion;
     }
-    
+
     private void ExplodeBomb(Bomb bomb)
     {
         AddExplosion(bomb.X, bomb.Y);
-    
+
         for (int i = 1; i <= bomb.Radius; i++)
         {
             if (bomb.X + i < _gridSize && _grid[bomb.X + i, bomb.Y] != CellType.Wall)
@@ -175,46 +175,46 @@ public class Engine
             if (bomb.Y - i >= 0 && _grid[bomb.X, bomb.Y - i] != CellType.Wall)
                 AddExplosion(bomb.X, bomb.Y - i);
         }
-    
+
         _grid[bomb.X, bomb.Y] = CellType.Empty;
     }
-    
+
     private void UpdateExplosions()
     {
         var now = DateTime.Now;
         var expiredExplosions = _explosions
             .Where(e => (now - (DateTime)e.Tag!).TotalSeconds > 1)
             .ToList();
-        
+
         foreach (var explosion in expiredExplosions)
         {
             _explosions.Remove(explosion);
-        
+
             if (_grid[explosion.X, explosion.Y] == CellType.Explosion)
                 _grid[explosion.X, explosion.Y] = CellType.Empty;
         }
     }
-    
+
     private void UpdateBombs()
     {
         var bombsToExplode = new List<Bomb>();
-    
+
         foreach (var bomb in _bombs)
         {
             var elapsed = (DateTime.Now - bomb.PlantedAt).TotalSeconds;
             bomb.Timer = 3 - (int)elapsed;
-        
+
             if (bomb.Timer <= 0)
                 bombsToExplode.Add(bomb);
         }
-    
+
         foreach (var bomb in bombsToExplode)
         {
             ExplodeBomb(bomb);
             _bombs.Remove(bomb);
         }
     }
-    
+
     public void Update()
     {
         UpdateBombs();
