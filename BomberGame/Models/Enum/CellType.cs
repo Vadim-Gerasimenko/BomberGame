@@ -4,6 +4,7 @@ public enum CellType
 {
     Empty,
     Wall,
+    DestructibleWall,
     Bomb,
     Explosion,
     Player1,
