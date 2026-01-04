@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Avalonia.Threading;
 using BomberGame.Models.Entity;
 using BomberGame.Models.Enum;
 
@@ -16,6 +17,7 @@ public class Engine
 
     private readonly List<Bomb> _bombs = [];
     private readonly List<Cell> _explosions = [];
+    private DispatcherTimer? _gameTimer;
 
     private readonly Random _random;
     public bool IsGameOver { get; private set; }
@@ -48,6 +50,27 @@ public class Engine
         for (int y = 2; y < _gridSize - 2; y += 2)
         for (int x = 2; x < _gridSize - 2; x += 2)
             _grid[x, y] = CellType.Wall;
+        
+        for (int y = 1; y < _gridSize - 1; y++)
+        {
+            for (int x = 1; x < _gridSize - 1; x++)
+            {
+                if ((x == 1 && y == 1) || 
+                    (x == 1 && y == 2) || 
+                    (x == 2 && y == 1) ||
+                    (x == _gridSize - 2 && y == _gridSize - 2) ||
+                    (x == _gridSize - 2 && y == _gridSize - 3) ||
+                    (x == _gridSize - 3 && y == _gridSize - 2))
+                    continue;
+                
+                if (_grid[x, y] == CellType.Empty && 
+                    !(x % 2 == 0 && y % 2 == 0) &&
+                    _random.Next(0, 100) < 40)
+                {
+                    _grid[x, y] = CellType.DestructibleWall;
+                }
+            }
+        }
     }
 
     private void InitializePlayers()
@@ -84,6 +107,10 @@ public class Engine
 
         Player player = _players[playerIndex];
         if (!player.IsAlive) return;
+        
+        var timeSinceLastMove = (DateTime.Now - player.LastMoveTime).TotalMilliseconds;
+        if (timeSinceLastMove < player.MoveDelay)
+            return;
 
         int newX = player.X;
         int newY = player.Y;
@@ -106,6 +133,8 @@ public class Engine
         player.X = newX;
         player.Y = newY;
         _grid[newX, newY] = player.Type;
+        
+        player.LastMoveTime = DateTime.Now;
     }
 
     private bool CanMoveTo(int x, int y)
@@ -114,7 +143,7 @@ public class Engine
             return false;
 
         CellType cellType = _grid[x, y];
-        return cellType == CellType.Empty;
+        return cellType is CellType.Empty or CellType.Explosion;
     }
 
     public CellType GetCellType(int x, int y)
@@ -132,6 +161,9 @@ public class Engine
         var player = _players[playerIndex];
         if (!player.IsAlive) return;
 
+        if (_grid[player.X, player.Y] == CellType.Bomb)
+            return;
+
         var activeBombs = _bombs.Count(bomb => bomb.OwnerId == player.Id);
         if (activeBombs >= player.MaxBombs) return;
 
@@ -140,11 +172,14 @@ public class Engine
             X = player.X,
             Y = player.Y,
             Radius = player.ExplosionRadius,
-            OwnerId = player.Id
+            OwnerId = player.Id,
+            PlantedAt = DateTime.Now
         };
 
         _bombs.Add(bomb);
         _grid[bomb.X, bomb.Y] = CellType.Bomb;
+        
+        StartGameTimer();
     }
 
     private void AddExplosion(int x, int y)
@@ -190,7 +225,14 @@ public class Engine
         {
             _explosions.Remove(explosion);
 
-            if (_grid[explosion.X, explosion.Y] == CellType.Explosion)
+            if (_grid[explosion.X, explosion.Y] != CellType.Explosion) continue;
+
+            var playerHere = _players.FirstOrDefault(p =>
+                p.IsAlive && p.X == explosion.X && p.Y == explosion.Y);
+
+            if (playerHere != null)
+                _grid[explosion.X, explosion.Y] = playerHere.Type;
+            else
                 _grid[explosion.X, explosion.Y] = CellType.Empty;
         }
     }
@@ -204,7 +246,12 @@ public class Engine
             var elapsed = (DateTime.Now - bomb.PlantedAt).TotalSeconds;
             bomb.Timer = 3 - (int)elapsed;
 
-            if (bomb.Timer <= 0)
+            if (elapsed > 2.5 && elapsed % 0.3 < 0.15)
+                _grid[bomb.X, bomb.Y] = CellType.Explosion;
+
+            _grid[bomb.X, bomb.Y] = CellType.Bomb;
+
+            if (elapsed >= 3)
                 bombsToExplode.Add(bomb);
         }
 
@@ -219,5 +266,18 @@ public class Engine
     {
         UpdateBombs();
         UpdateExplosions();
+    }
+
+    private void StartGameTimer()
+    {
+        if (_gameTimer != null) return;
+
+        _gameTimer = new DispatcherTimer
+        {
+            Interval = TimeSpan.FromMilliseconds(100)
+        };
+
+        _gameTimer.Tick += (s, e) => Update();
+        _gameTimer.Start();
     }
 }

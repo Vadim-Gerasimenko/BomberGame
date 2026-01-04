@@ -12,11 +12,14 @@ public class Player
     public int Y { get; set; }
 
     public int BombsCount { get; set; } = 1;
-    public int MaxBombs { get; set; } = 1;
+    public int MaxBombs { get; set; } = 3;
     public int ExplosionRadius { get; set; } = 2;
 
     public int Lives { get; set; } = 3;
     public bool IsAlive => Lives > 0;
 
     public CellType Type { get; set; }
+    
+    public DateTime LastMoveTime { get; set; } = DateTime.Now;
+    public double MoveDelay { get; set; } = 300;
 }
