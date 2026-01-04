@@ -1,4 +1,8 @@
-﻿using System.Collections.ObjectModel;
+﻿using System;
+using System.Collections.ObjectModel;
+using System.Reactive;
+using System.Reactive.Linq;
+using Avalonia.Threading;
 using BomberGame.Models.Engine;
 using BomberGame.Models.Enum;
 using ReactiveUI;
@@ -11,8 +15,10 @@ public partial class MainWindowViewModel : ViewModelBase
     private const int CellSize = 40;
 
     private Engine _engine;
-    private string _gameStatus = "Игра началась!";
-
+    private DispatcherTimer _timer;
+    private string _gameStatus = "";
+    private string _playerScore = "";
+    
     public ObservableCollection<CellViewModel> Cells { get; } = [];
 
     public string GameStatus
@@ -21,10 +27,24 @@ public partial class MainWindowViewModel : ViewModelBase
         set => this.RaiseAndSetIfChanged(ref _gameStatus, value);
     }
 
+    public string PlayerScore
+    {
+        get => _playerScore;
+        set => this.RaiseAndSetIfChanged(ref _playerScore, value);
+    }
+
     public MainWindowViewModel()
     {
         _engine = new Engine(GridSize);
+        SubscribeToEngineEvents();
+
         InitializeGrid();
+        StartGameLoop();
+    }
+
+    private void OnGameOver()
+    {
+        _timer?.Stop();
     }
 
     private void InitializeGrid()
@@ -59,16 +79,50 @@ public partial class MainWindowViewModel : ViewModelBase
             for (int x = 0; x < GridSize; x++)
                 Cells[y * GridSize + x].Type = _engine.GetCellType(x, y);
         }
-
-        var player1 = _engine.GetPlayer(0);
-        var player2 = _engine.GetPlayer(1);
-        GameStatus = $"Игрок 1: ({player1.X},{player1.Y}) | Игрок 2: ({player2.X},{player2.Y})";
     }
 
-    public void RestartGame()
+    public void Restart()
     {
         _engine = new Engine(GridSize);
+        SubscribeToEngineEvents();
         InitializeGrid();
+        StartGameLoop();
         GameStatus = "Игра перезапущена!";
+    }
+
+    public void PlantBomb(int playerIndex)
+    {
+        _engine.PlantBomb(playerIndex);
+        UpdateGrid();
+    }
+
+    private void StartGameLoop()
+    {
+        var timer = new DispatcherTimer
+        {
+            Interval = TimeSpan.FromMilliseconds(16)
+        };
+
+        timer.Tick += (s, e) => UpdateGame();
+        timer.Start();
+    }
+
+    private void UpdateGame()
+    {
+        _engine.Update();
+        UpdateGrid();
+    }
+
+    private void SubscribeToEngineEvents()
+    {
+        _engine.WhenAnyValue(x => x.GameStatus)
+            .Subscribe(status => GameStatus = status);
+
+        _engine.WhenAnyValue(x => x.Score)
+            .Subscribe(score => PlayerScore = score);
+
+        _engine.WhenAnyValue(x => x.IsGameOver)
+            .Where(isOver => isOver)
+            .Subscribe(_ => OnGameOver());
     }
 }

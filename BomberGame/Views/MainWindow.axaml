@@ -14,51 +14,75 @@
         SizeToContent="Manual"
         WindowStartupLocation="CenterScreen">
 
- <Design.DataContext>
-        <vm:MainWindowViewModel/>
+    <Design.DataContext>
+        <vm:MainWindowViewModel />
     </Design.DataContext>
-    
+
     <Grid Background="#1E1E1E">
         <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="*"/>
-            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
-        
+
         <Border Grid.Row="0" Background="#2E8B57" Padding="8">
-            <StackPanel HorizontalAlignment="Center">
+            <StackPanel>
                 <TextBlock Text="BOMBER GAME" 
-                           FontSize="18"
+                           FontSize="24"
                            FontWeight="Bold"
-                           Foreground="White"/>
+                           Foreground="White"
+                           HorizontalAlignment="Center"/>
+                
+                <Grid Margin="0,5,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    
+                    <TextBlock Grid.Column="1"
+                               Text="{Binding PlayerScore}"
+                               FontSize="16"
+                               Foreground="White"
+                               HorizontalAlignment="Center"/>
+                </Grid>
             </StackPanel>
         </Border>
-        
+
         <Viewbox Grid.Row="1" Stretch="Uniform" Margin="10">
             <ItemsControl ItemsSource="{Binding Cells}">
                 <ItemsControl.ItemsPanel>
                     <ItemsPanelTemplate>
-                        <UniformGrid Columns="13" Rows="13"/>
+                        <UniformGrid Columns="13" Rows="13" />
                     </ItemsPanelTemplate>
                 </ItemsControl.ItemsPanel>
-                
+
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
                         <Border Width="30" Height="30"
                                 Background="{Binding Color}"
                                 BorderBrush="{Binding BorderColor}"
                                 BorderThickness="1"
-                                Margin="0"/>
+                                Margin="0" />
                     </DataTemplate>
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
         </Viewbox>
 
         <Border Grid.Row="2" Background="#333333" Padding="10">
-            <TextBlock Text="Нажмите R для перезапуска игры"
-                       Foreground="White"
-                       FontSize="12"
-                       HorizontalAlignment="Center"/>
+            <StackPanel>
+                <TextBlock Text="{Binding GameStatus}"
+                           Foreground="White"
+                           FontSize="14"
+                           HorizontalAlignment="Center"
+                           TextWrapping="Wrap" />
+
+                <TextBlock Text="WASD + Space - Игрок 1 | Стрелки + Enter - Игрок 2 | R - Рестарт"
+                           Foreground="#CCCCCC"
+                           FontSize="11"
+                           HorizontalAlignment="Center"
+                           Margin="0,5,0,0" />
+            </StackPanel>
         </Border>
     </Grid>
 </Window>

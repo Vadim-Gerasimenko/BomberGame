@@ -4,10 +4,11 @@ using System.Linq;
 using Avalonia.Threading;
 using BomberGame.Models.Entity;
 using BomberGame.Models.Enum;
+using ReactiveUI;
 
 namespace BomberGame.Models.Engine;
 
-public class Engine
+public class Engine : ReactiveObject
 {
     private const int DefaultGridSize = 13;
 
@@ -22,6 +23,27 @@ public class Engine
     private readonly Random _random;
     public bool IsGameOver { get; private set; }
 
+    private string _gameStatus = "";
+
+    public string GameStatus
+    {
+        get => _gameStatus;
+        private set => this.RaiseAndSetIfChanged(ref _gameStatus, value);
+    }
+
+    private string _score = "";
+ 
+    public string Score
+    {
+        get => _score;
+        private set => this.RaiseAndSetIfChanged(ref _score, value);
+    }
+
+    private void UpdateGameStatus(string message)
+    {
+        GameStatus = message;
+    }
+
     public Engine(int gridSize = DefaultGridSize)
     {
         _gridSize = gridSize;
@@ -29,8 +51,10 @@ public class Engine
         _players = (List<Player>)[];
         _random = new Random();
 
+
         InitializeGrid();
         InitializePlayers();
+        UpdateScoreDisplay();
     }
 
     private void InitializeGrid()
@@ -173,12 +197,14 @@ public class Engine
             Y = player.Y,
             Radius = player.ExplosionRadius,
             OwnerId = player.Id,
+            Damage = player.BombDamage,
             PlantedAt = DateTime.Now
         };
 
         _bombs.Add(bomb);
         _grid[bomb.X, bomb.Y] = CellType.Bomb;
 
+        UpdateGameStatus($"{player.Name} поставил бомбу!");
         StartGameTimer();
     }
 
@@ -219,7 +245,7 @@ public class Engine
 
             var cellType = _grid[x, y];
 
-            if (cellType == CellType.Wall || cellType == CellType.DestructibleWall)
+            if (cellType is CellType.Wall or CellType.DestructibleWall)
             {
                 if (cellType == CellType.DestructibleWall)
                 {
@@ -266,10 +292,10 @@ public class Engine
             var elapsed = (DateTime.Now - bomb.PlantedAt).TotalSeconds;
             bomb.Timer = 3 - (int)elapsed;
 
-            if (elapsed > 2.5 && elapsed % 0.3 < 0.15)
-                _grid[bomb.X, bomb.Y] = CellType.Explosion;
-
-            _grid[bomb.X, bomb.Y] = CellType.Bomb;
+            if (elapsed > 2.0 && elapsed % 0.4 < 0.2)
+                _grid[bomb.X, bomb.Y] = CellType.BlinkingBomb;
+            else
+                _grid[bomb.X, bomb.Y] = CellType.Bomb;
 
             if (elapsed >= 3)
                 bombsToExplode.Add(bomb);
@@ -286,6 +312,52 @@ public class Engine
     {
         UpdateBombs();
         UpdateExplosions();
+        CheckPlayerDeaths();
+        UpdateScoreDisplay();
+        CheckGameOver();
+    }
+
+    private void CheckPlayerDeaths()
+    {
+        foreach (var player in _players.Where(p => p.IsAlive))
+        {
+            if (_grid[player.X, player.Y] != CellType.Explosion ||
+                (DateTime.Now - player.LastHitTime).TotalSeconds < 1.0)
+                continue;
+
+            player.Lives--;
+            player.LastHitTime = DateTime.Now;
+
+            UpdateGameStatus($"{player.Name} получил удар! Жизней: {player.Lives}");
+            UpdateScoreDisplay();
+
+            if (player.IsAlive) continue;
+
+            _grid[player.X, player.Y] = CellType.Empty;
+            UpdateGameStatus($"{player.Name} погиб!");
+        }
+    }
+
+    private void UpdateScoreDisplay()
+    {
+        var player1 = _players[0];
+        var player2 = _players[1];
+        Score = $"P1: {player1.Lives} ❤ | P2: {player2.Lives} ❤";
+    }
+
+    private void CheckGameOver()
+    {
+        var alivePlayers = _players.Where(p => p.IsAlive).ToList();
+
+        if (alivePlayers.Count > 1) return;
+
+        IsGameOver = true;
+        _gameTimer?.Stop();
+
+        var message = alivePlayers.Count == 1
+            ? $"Победитель: {alivePlayers[0].Name}!"
+            : "Ничья!";
+        UpdateGameStatus($"Игра окончена! {message}");
     }
 
     private void StartGameTimer()

@@ -6,6 +6,7 @@ public enum CellType
     Wall,
     DestructibleWall,
     Bomb,
+    BlinkingBomb,
     Explosion,
     Player1,
     Player2

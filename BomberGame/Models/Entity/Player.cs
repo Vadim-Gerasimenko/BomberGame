@@ -13,6 +13,9 @@ public class Player
 
     public int BombsCount { get; set; } = 1;
     public int MaxBombs { get; set; } = 3;
+    
+    public int BombDamage { get; set; } = 1;
+
     public int ExplosionRadius { get; set; } = 2;
 
     public int Lives { get; set; } = 3;
@@ -22,4 +25,6 @@ public class Player
     
     public DateTime LastMoveTime { get; set; } = DateTime.Now;
     public double MoveDelay { get; set; } = 300;
+    
+    public DateTime LastHitTime { get; set; } = DateTime.MinValue;
 }

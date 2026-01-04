@@ -31,6 +31,7 @@ public class CellViewModel : ViewModelBase
             CellType.Empty => "#2E8B57",
             CellType.Wall => "#696969",
             CellType.Bomb => "#000000",
+            CellType.BlinkingBomb => "#4F0505",
             CellType.Explosion => "#FF4500",
             CellType.Player1 => "#FF0000",
             CellType.Player2 => "#0000FF",

@@ -51,7 +51,7 @@ public partial class MainWindow : Window
                     break;
                     
                 case Key.R:
-                    viewModel.RestartGame();
+                    viewModel.Restart();
                     break;
             }
         }
