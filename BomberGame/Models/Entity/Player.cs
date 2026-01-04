@@ -6,14 +6,15 @@ public class Player
 {
     public Guid Id { get; } = Guid.NewGuid();
     public string Name { get; set; } = String.Empty;
-    
+
     public int X { get; set; }
     public int Y { get; set; }
-    
+
     public int BombsCount { get; set; } = 1;
     public int ExplosionRadius { get; set; } = 2;
-    
+
     public int Lives { get; set; } = 3;
     public bool IsAlive => Lives > 0;
 
+    public CellType Type { get; set; }
 }
