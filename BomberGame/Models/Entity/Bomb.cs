@@ -11,4 +11,6 @@ public class Bomb
     
     public int Radius { get; set; } = 2;
     public int Timer { get; set; } = 3;
+    
+    public DateTime PlantedAt { get; set; }
 }

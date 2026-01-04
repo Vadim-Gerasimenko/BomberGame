@@ -11,6 +11,7 @@ public class Player
     public int Y { get; set; }
 
     public int BombsCount { get; set; } = 1;
+    public int MaxBombs { get; set; } = 1;
     public int ExplosionRadius { get; set; } = 2;
 
     public int Lives { get; set; } = 3;
