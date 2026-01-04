@@ -1,4 +1,5 @@
 using System;
+using BomberGame.Models.Enum;
 
 namespace BomberGame.Models.Entity;
 

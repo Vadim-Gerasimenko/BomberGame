@@ -1,3 +1,5 @@
+using BomberGame.Models.Enum;
+
 namespace BomberGame.Models.Entity;
 
 public class Cell

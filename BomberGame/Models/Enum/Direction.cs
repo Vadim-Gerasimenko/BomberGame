@@ -1,4 +1,4 @@
-namespace BomberGame.Models;
+namespace BomberGame.Models.Enum;
 
 public enum Direction
 {

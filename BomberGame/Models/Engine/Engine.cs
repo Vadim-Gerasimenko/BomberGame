@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using BomberGame.Models.Entity;
+using BomberGame.Models.Enum;
 
 namespace BomberGame.Models.Engine;
 
