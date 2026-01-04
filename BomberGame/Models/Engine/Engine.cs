@@ -147,10 +147,7 @@ public class Engine : ReactiveObject
             case Direction.Right: newX++; break;
         }
 
-        if (!CanMoveTo(newX, newY))
-        {
-            return;
-        }
+        if (!CanMoveTo(newX, newY)) return;
 
         _grid[player.X, player.Y] = CellType.Empty;
 
