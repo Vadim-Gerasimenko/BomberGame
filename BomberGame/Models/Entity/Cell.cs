@@ -1,4 +1,4 @@
-namespace BomberGame.Models.Game;
+namespace BomberGame.Models.Entity;
 
 public class Cell
 {
