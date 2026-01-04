@@ -50,20 +50,20 @@ public class Engine
         for (int y = 2; y < _gridSize - 2; y += 2)
         for (int x = 2; x < _gridSize - 2; x += 2)
             _grid[x, y] = CellType.Wall;
-        
+
         for (int y = 1; y < _gridSize - 1; y++)
         {
             for (int x = 1; x < _gridSize - 1; x++)
             {
-                if ((x == 1 && y == 1) || 
-                    (x == 1 && y == 2) || 
+                if ((x == 1 && y == 1) ||
+                    (x == 1 && y == 2) ||
                     (x == 2 && y == 1) ||
                     (x == _gridSize - 2 && y == _gridSize - 2) ||
                     (x == _gridSize - 2 && y == _gridSize - 3) ||
                     (x == _gridSize - 3 && y == _gridSize - 2))
                     continue;
-                
-                if (_grid[x, y] == CellType.Empty && 
+
+                if (_grid[x, y] == CellType.Empty &&
                     !(x % 2 == 0 && y % 2 == 0) &&
                     _random.Next(0, 100) < 40)
                 {
@@ -107,7 +107,7 @@ public class Engine
 
         Player player = _players[playerIndex];
         if (!player.IsAlive) return;
-        
+
         var timeSinceLastMove = (DateTime.Now - player.LastMoveTime).TotalMilliseconds;
         if (timeSinceLastMove < player.MoveDelay)
             return;
@@ -133,7 +133,7 @@ public class Engine
         player.X = newX;
         player.Y = newY;
         _grid[newX, newY] = player.Type;
-        
+
         player.LastMoveTime = DateTime.Now;
     }
 
@@ -178,7 +178,7 @@ public class Engine
 
         _bombs.Add(bomb);
         _grid[bomb.X, bomb.Y] = CellType.Bomb;
-        
+
         StartGameTimer();
     }
 
@@ -199,19 +199,39 @@ public class Engine
     {
         AddExplosion(bomb.X, bomb.Y);
 
+        ExplodeDirection(bomb, 1, 0);
+        ExplodeDirection(bomb, -1, 0);
+        ExplodeDirection(bomb, 0, 1);
+        ExplodeDirection(bomb, 0, -1);
+
+        if (_grid[bomb.X, bomb.Y] == CellType.Bomb)
+            _grid[bomb.X, bomb.Y] = CellType.Empty;
+    }
+
+    private void ExplodeDirection(Bomb bomb, int dx, int dy)
+    {
         for (int i = 1; i <= bomb.Radius; i++)
         {
-            if (bomb.X + i < _gridSize && _grid[bomb.X + i, bomb.Y] != CellType.Wall)
-                AddExplosion(bomb.X + i, bomb.Y);
-            if (bomb.X - i >= 0 && _grid[bomb.X - i, bomb.Y] != CellType.Wall)
-                AddExplosion(bomb.X - i, bomb.Y);
-            if (bomb.Y + i < _gridSize && _grid[bomb.X, bomb.Y + i] != CellType.Wall)
-                AddExplosion(bomb.X, bomb.Y + i);
-            if (bomb.Y - i >= 0 && _grid[bomb.X, bomb.Y - i] != CellType.Wall)
-                AddExplosion(bomb.X, bomb.Y - i);
-        }
+            int x = bomb.X + dx * i;
+            int y = bomb.Y + dy * i;
 
-        _grid[bomb.X, bomb.Y] = CellType.Empty;
+            if (x < 0 || x >= _gridSize || y < 0 || y >= _gridSize) break;
+
+            var cellType = _grid[x, y];
+
+            if (cellType == CellType.Wall || cellType == CellType.DestructibleWall)
+            {
+                if (cellType == CellType.DestructibleWall)
+                {
+                    _grid[x, y] = CellType.Empty;
+                    AddExplosion(x, y);
+                }
+
+                break;
+            }
+
+            AddExplosion(x, y);
+        }
     }
 
     private void UpdateExplosions()
