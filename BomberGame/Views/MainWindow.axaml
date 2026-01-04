@@ -3,12 +3,16 @@
         xmlns:vm="using:BomberGame.ViewModels"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        mc:Ignorable="d" d:DesignWidth="400" d:DesignHeight="500"
         x:Class="BomberGame.Views.MainWindow"
         x:DataType="vm:MainWindowViewModel"
         Icon="/Assets/avalonia-logo.ico"
         Title="BomberGame"
-        KeyDown="OnKeyDown">
+        KeyDown="OnKeyDown"
+        Width="600"
+        Height="700"
+        SizeToContent="Manual"
+        WindowStartupLocation="CenterScreen">
 
  <Design.DataContext>
         <vm:MainWindowViewModel/>
@@ -21,22 +25,16 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
         
-        <Border Grid.Row="0" Background="#2E8B57" Padding="10">
+        <Border Grid.Row="0" Background="#2E8B57" Padding="8">
             <StackPanel HorizontalAlignment="Center">
                 <TextBlock Text="BOMBER GAME" 
-                           FontSize="24"
+                           FontSize="18"
                            FontWeight="Bold"
-                           Foreground="White"/>
-                <TextBlock Text="{Binding GameStatus}"
-                           FontSize="14"
                            Foreground="White"/>
             </StackPanel>
         </Border>
         
-        <ScrollViewer Grid.Row="1" 
-                      HorizontalScrollBarVisibility="Auto"
-                      VerticalScrollBarVisibility="Auto"
-                      Margin="20">
+        <Viewbox Grid.Row="1" Stretch="Uniform" Margin="10">
             <ItemsControl ItemsSource="{Binding Cells}">
                 <ItemsControl.ItemsPanel>
                     <ItemsPanelTemplate>
@@ -46,20 +44,20 @@
                 
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
-                        <Border Width="{Binding Size}"
-                                Height="{Binding Size}"
+                        <Border Width="30" Height="30"
                                 Background="{Binding Color}"
                                 BorderBrush="{Binding BorderColor}"
-                                BorderThickness="1">
-                        </Border>
+                                BorderThickness="1"
+                                Margin="0"/>
                     </DataTemplate>
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
-        </ScrollViewer>
-        
+        </Viewbox>
+
         <Border Grid.Row="2" Background="#333333" Padding="10">
             <TextBlock Text="Нажмите R для перезапуска игры"
                        Foreground="White"
+                       FontSize="12"
                        HorizontalAlignment="Center"/>
         </Border>
     </Grid>
