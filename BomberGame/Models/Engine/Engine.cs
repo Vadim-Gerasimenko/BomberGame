@@ -435,10 +435,10 @@ public class Engine : ReactiveObject
                     damage = bombOwner.BombDamage;
             }
 
-            player.Lives -= damage;
+            player.Lives = Math.Max(player.Lives - damage, 0);
             player.LastHitTime = DateTime.Now;
 
-            UpdateGameStatus($"{player.Name} получил урон в размере {damage}! Жизней: {Math.Max(player.Lives, 0)}");
+            UpdateGameStatus($"{player.Name} получил урон в размере {damage}! Жизней: {player.Lives}");
             UpdateScoreDisplay();
 
             if (player.IsAlive) continue;
