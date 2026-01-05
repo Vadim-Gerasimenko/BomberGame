@@ -32,6 +32,11 @@
                            FontWeight="Bold"
                            Foreground="White"
                            HorizontalAlignment="Center"/>
+                <TextBlock Text="{Binding PlayerScore}"
+                           FontSize="16"
+                           Foreground="White"
+                           HorizontalAlignment="Center"
+                           Margin="0,5,0,0"/>
                 
                 <Grid Margin="0,5,0,0">
                     <Grid.ColumnDefinitions>
@@ -39,12 +44,28 @@
                         <ColumnDefinition Width="Auto"/>
                         <ColumnDefinition Width="*"/>
                     </Grid.ColumnDefinitions>
-                    
-                    <TextBlock Grid.Column="1"
-                               Text="{Binding PlayerScore}"
-                               FontSize="16"
+                    <StackPanel Grid.Column="0" 
+                                Orientation="Horizontal"
+                                HorizontalAlignment="Right"
+                                Margin="0,0,10,0">
+                        <TextBlock Text="{Binding Player1PowerUps}"
+                                   FontSize="14"
+                                   Foreground="White"/>
+                    </StackPanel>
+            
+                    <TextBlock Grid.Column="1" Text="vs" 
                                Foreground="White"
-                               HorizontalAlignment="Center"/>
+                               FontSize="14"
+                               Margin="10,0"/>
+            
+                    <StackPanel Grid.Column="2" 
+                                Orientation="Horizontal"
+                                HorizontalAlignment="Left"
+                                Margin="10,0,0,0">
+                        <TextBlock Text="{Binding Player2PowerUps}"
+                                   FontSize="14"
+                                   Foreground="White"/>
+                    </StackPanel>
                 </Grid>
             </StackPanel>
         </Border>

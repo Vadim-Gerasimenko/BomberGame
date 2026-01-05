@@ -17,6 +17,8 @@ public class Engine : ReactiveObject
     private readonly List<Player> _players;
 
     private readonly List<Bomb> _bombs = [];
+    private readonly Dictionary<(int x, int y), PowerUp> _powerUps = new();
+
     private readonly List<Cell> _explosions = [];
     private DispatcherTimer? _gameTimer;
 
@@ -32,7 +34,7 @@ public class Engine : ReactiveObject
     }
 
     private string _score = "";
- 
+
     public string Score
     {
         get => _score;
@@ -153,6 +155,8 @@ public class Engine : ReactiveObject
 
         player.X = newX;
         player.Y = newY;
+
+        CheckPowerUpPickup(player);
         _grid[newX, newY] = player.Type;
 
         player.LastMoveTime = DateTime.Now;
@@ -164,7 +168,7 @@ public class Engine : ReactiveObject
             return false;
 
         CellType cellType = _grid[x, y];
-        return cellType is CellType.Empty or CellType.Explosion;
+        return cellType is CellType.Empty or CellType.Explosion or CellType.PowerUp;
     }
 
     public CellType GetCellType(int x, int y)
@@ -201,26 +205,32 @@ public class Engine : ReactiveObject
         _bombs.Add(bomb);
         _grid[bomb.X, bomb.Y] = CellType.Bomb;
 
+        if (_powerUps.TryGetValue((player.X, player.Y), out var powerUp) && powerUp.IsActive)
+            _powerUps.Remove((player.X, player.Y));
+
         UpdateGameStatus($"{player.Name} поставил бомбу!");
         StartGameTimer();
     }
 
-    private void AddExplosion(int x, int y)
+    private void AddExplosion(int x, int y, Guid? bombOwnerId = null)
     {
         _explosions.Add(new Cell
         {
             X = x,
             Y = y,
             Type = CellType.Explosion,
-            Tag = DateTime.Now
+            Tag = DateTime.Now,
+            BombOwnerId = bombOwnerId
         });
-
         _grid[x, y] = CellType.Explosion;
     }
 
     private void ExplodeBomb(Bomb bomb)
     {
-        AddExplosion(bomb.X, bomb.Y);
+        if (_powerUps.ContainsKey((bomb.X, bomb.Y)))
+            _powerUps.Remove((bomb.X, bomb.Y));
+
+        AddExplosion(bomb.X, bomb.Y, bomb.OwnerId);
 
         ExplodeDirection(bomb, 1, 0);
         ExplodeDirection(bomb, -1, 0);
@@ -241,27 +251,29 @@ public class Engine : ReactiveObject
             if (x < 0 || x >= _gridSize || y < 0 || y >= _gridSize) break;
 
             var cellType = _grid[x, y];
+            if (cellType == CellType.Wall) break;
 
-            if (cellType is CellType.Wall or CellType.DestructibleWall)
+            if (_powerUps.ContainsKey((x, y)))
+                _powerUps.Remove((x, y));
+
+            if (cellType != CellType.DestructibleWall)
+                AddExplosion(x, y, bomb.OwnerId);
+            else
             {
-                if (cellType == CellType.DestructibleWall)
-                {
-                    _grid[x, y] = CellType.Empty;
-                    AddExplosion(x, y);
-                }
+                _grid[x, y] = CellType.Empty;
+                AddExplosion(x, y, bomb.OwnerId);
 
+                if (_random.Next(100) < 30)
+                    SpawnRandomPowerUp(x, y);
                 break;
             }
-
-            AddExplosion(x, y);
         }
     }
 
     private void UpdateExplosions()
     {
-        var now = DateTime.Now;
         var expiredExplosions = _explosions
-            .Where(e => (now - (DateTime)e.Tag!).TotalSeconds > 1)
+            .Where(e => (DateTime.Now - (DateTime)e.Tag!).TotalSeconds > 1)
             .ToList();
 
         foreach (var explosion in expiredExplosions)
@@ -310,8 +322,99 @@ public class Engine : ReactiveObject
         UpdateBombs();
         UpdateExplosions();
         CheckPlayerDeaths();
+        UpdatePowerUps();
         UpdateScoreDisplay();
         CheckGameOver();
+    }
+
+    private void UpdatePowerUps()
+    {
+        foreach (var player in _players)
+        {
+            player.CleanupExpiredPowerUps();
+        }
+
+        UpdatePowerUpStatus();
+    }
+
+    private void UpdatePowerUpStatus()
+    {
+        string powerUpInfo =
+            $"{_players[0].Name}: {_players[0].GetActivePowerUpsString()} | {_players[1].Name}: {_players[1].GetActivePowerUpsString()}";
+    }
+
+    private void CheckPowerUpPickup(Player player)
+    {
+        if (!_powerUps.TryGetValue((player.X, player.Y), out var powerUp) || !powerUp.IsActive) return;
+
+        if (powerUp.Type == PowerUpType.Life && player.Lives >= 3)
+        {
+            UpdateGameStatus($"{player.Name} не может подобрать доп. жизнь!");
+            _powerUps.Remove((player.X, player.Y));
+            _grid[player.X, player.Y] = player.Type;
+            return;
+        }
+
+        if (powerUp.Type != PowerUpType.Life && !player.CanAddPowerUp)
+        {
+            UpdateGameStatus($"{player.Name} не может подобрать бустер '{powerUp.DisplayName}'!");
+            _powerUps.Remove((player.X, player.Y));
+            _grid[player.X, player.Y] = player.Type;
+            return;
+        }
+
+        player.AddPowerUp(powerUp);
+        powerUp.IsActive = false;
+        _powerUps.Remove((player.X, player.Y));
+
+        _grid[player.X, player.Y] = player.Type;
+
+        string durationText = powerUp.Type == PowerUpType.Life ? "" : $" на {powerUp.DurationSeconds} секунд!";
+        UpdateGameStatus($"{player.Name} подобрал {powerUp.DisplayName}{durationText}!");
+    }
+
+    private void SpawnPowerUp(int x, int y, PowerUpType type)
+    {
+        var powerUp = new PowerUp
+        {
+            X = x,
+            Y = y,
+            Type = type,
+            DurationSeconds = GetPowerUpDuration(type)
+        };
+        _powerUps[(x, y)] = powerUp;
+        _grid[x, y] = CellType.PowerUp;
+    }
+
+    private double GetPowerUpDuration(PowerUpType type)
+    {
+        return type switch
+        {
+            PowerUpType.Speed => 10.0,
+            PowerUpType.BombCount => 20.0,
+            PowerUpType.ExplosionRadius => 12.0,
+            PowerUpType.BombDamage => 8.0,
+            PowerUpType.Life => 0,
+            _ => 10.0
+        };
+    }
+
+    private void SpawnRandomPowerUp(int x, int y)
+    {
+        var weightedTypes = new List<PowerUpType>
+        {
+            PowerUpType.Speed, PowerUpType.Speed, PowerUpType.Speed,
+            PowerUpType.BombCount, PowerUpType.BombCount,
+            PowerUpType.ExplosionRadius, PowerUpType.ExplosionRadius,
+            PowerUpType.BombDamage,
+            PowerUpType.Life
+        };
+        SpawnPowerUp(x, y, weightedTypes[_random.Next(weightedTypes.Count)]);
+    }
+
+    public PowerUpType? GetPowerUpAt(int x, int y)
+    {
+        return _powerUps.TryGetValue((x, y), out var powerUp) && powerUp.IsActive ? powerUp.Type : null;
     }
 
     private void CheckPlayerDeaths()
@@ -322,10 +425,20 @@ public class Engine : ReactiveObject
                 (DateTime.Now - player.LastHitTime).TotalSeconds < 1.0)
                 continue;
 
-            player.Lives--;
+            var explosion = _explosions.FirstOrDefault(e => e.X == player.X && e.Y == player.Y);
+            int damage = 1;
+
+            if (explosion != null && explosion.BombOwnerId.HasValue)
+            {
+                var bombOwner = _players.FirstOrDefault(p => p.Id == explosion.BombOwnerId.Value);
+                if (bombOwner != null)
+                    damage = bombOwner.BombDamage;
+            }
+
+            player.Lives -= damage;
             player.LastHitTime = DateTime.Now;
 
-            UpdateGameStatus($"{player.Name} получил удар! Жизней: {player.Lives}");
+            UpdateGameStatus($"{player.Name} получил урон в размере {damage}! Жизней: {Math.Max(player.Lives, 0)}");
             UpdateScoreDisplay();
 
             if (player.IsAlive) continue;
@@ -337,9 +450,7 @@ public class Engine : ReactiveObject
 
     private void UpdateScoreDisplay()
     {
-        var player1 = _players[0];
-        var player2 = _players[1];
-        Score = $"P1: {player1.Lives} ❤ | P2: {player2.Lives} ❤";
+        Score = $"{_players[0].Name}: {_players[0].Lives}❤️ | {_players[1].Name}: {_players[1].Lives}❤️";
     }
 
     private void CheckGameOver()

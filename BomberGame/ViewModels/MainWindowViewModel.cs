@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.ObjectModel;
-using System.Reactive;
 using System.Reactive.Linq;
 using Avalonia.Threading;
 using BomberGame.Models.Engine;
@@ -18,7 +17,7 @@ public partial class MainWindowViewModel : ViewModelBase
     private DispatcherTimer _timer;
     private string _gameStatus = "";
     private string _playerScore = "";
-    
+
     public ObservableCollection<CellViewModel> Cells { get; } = [];
 
     public string GameStatus
@@ -31,6 +30,22 @@ public partial class MainWindowViewModel : ViewModelBase
     {
         get => _playerScore;
         set => this.RaiseAndSetIfChanged(ref _playerScore, value);
+    }
+
+    private string _player1PowerUps = "";
+
+    public string Player1PowerUps
+    {
+        get => _player1PowerUps;
+        set => this.RaiseAndSetIfChanged(ref _player1PowerUps, value);
+    }
+
+    private string _player2PowerUps = "";
+
+    public string Player2PowerUps
+    {
+        get => _player2PowerUps;
+        set => this.RaiseAndSetIfChanged(ref _player2PowerUps, value);
     }
 
     public MainWindowViewModel()
@@ -77,7 +92,11 @@ public partial class MainWindowViewModel : ViewModelBase
         for (int y = 0; y < GridSize; y++)
         {
             for (int x = 0; x < GridSize; x++)
-                Cells[y * GridSize + x].Type = _engine.GetCellType(x, y);
+            {
+                var cell = Cells[y * GridSize + x];
+                cell.Type = _engine.GetCellType(x, y);
+                cell.PowerType = _engine.GetPowerUpAt(x, y);
+            }
         }
     }
 
@@ -111,6 +130,13 @@ public partial class MainWindowViewModel : ViewModelBase
     {
         _engine.Update();
         UpdateGrid();
+        UpdatePowerUpDisplay();
+    }
+
+    private void UpdatePowerUpDisplay()
+    {
+        Player1PowerUps = _engine.GetPlayer(0).GetActivePowerUpsString();
+        Player2PowerUps = _engine.GetPlayer(1).GetActivePowerUpsString();
     }
 
     private void SubscribeToEngineEvents()
