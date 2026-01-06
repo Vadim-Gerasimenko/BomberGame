@@ -4,17 +4,18 @@ using System.Linq;
 using Avalonia.Threading;
 using BomberGame.Models.Entity;
 using BomberGame.Models.Enum;
+using BomberGame.Models.Settings;
 using ReactiveUI;
 
 namespace BomberGame.Models.Engine;
 
 public class Engine : ReactiveObject
 {
-    private const int DefaultGridSize = 13;
+    private readonly GameSettings _settings;
 
     private readonly int _gridSize;
     private readonly CellType[,] _grid;
-    private readonly List<Player> _players;
+    private readonly List<Player> _players = new();
 
     private readonly List<Bomb> _bombs = [];
     private readonly Dictionary<(int x, int y), PowerUp> _powerUps = new();
@@ -22,8 +23,39 @@ public class Engine : ReactiveObject
     private readonly List<Cell> _explosions = [];
     private DispatcherTimer? _gameTimer;
 
-    private readonly Random _random;
-    public bool IsGameOver { get; private set; }
+    private readonly Random _random = new Random();
+
+    private bool _isPaused;
+
+    public bool IsPaused
+    {
+        get => _isPaused;
+        set
+        {
+            if (_isPaused != value)
+            {
+                _isPaused = value;
+                this.RaisePropertyChanged();
+                this.RaisePropertyChanged(nameof(IsGameRunning));
+            }
+        }
+    }
+
+    public bool IsGameRunning => !IsGameOver && !IsPaused;
+    private bool _isGameOver;
+
+    public bool IsGameOver
+    {
+        get => _isGameOver;
+        private set
+        {
+            if (_isGameOver != value)
+            {
+                _isGameOver = value;
+                this.RaisePropertyChanged();
+            }
+        }
+    }
 
     private string _gameStatus = "";
 
@@ -46,13 +78,11 @@ public class Engine : ReactiveObject
         GameStatus = message;
     }
 
-    public Engine(int gridSize = DefaultGridSize)
+    public Engine(GameSettings? settings = null)
     {
-        _gridSize = gridSize;
-        _grid = new CellType[gridSize, gridSize];
-        _players = (List<Player>)[];
-        _random = new Random();
-
+        _settings = settings ?? new GameSettings();
+        _gridSize = _settings.GridSize;
+        _grid = new CellType[_gridSize, _gridSize];
 
         InitializeGrid();
         InitializePlayers();
@@ -101,20 +131,33 @@ public class Engine : ReactiveObject
 
     private void InitializePlayers()
     {
+        _players.Clear();
         Player player1 = new Player
         {
-            Name = "Player 1",
+            Name = _settings.Player1Name,
             X = 1,
             Y = 1,
-            Type = CellType.Player1
+            Type = CellType.Player1,
+            Lives = _settings.InitialLives,
+            InitialBombDamage = _settings.InitialBombDamage,
+            InitialExplosionRadius = _settings.InitialExplosionRadius,
+            InitialMoveDelay = _settings.InitialMoveDelay,
+            InitialMaxBombs = _settings.InitialMaxBombs,
+            InitialMaxPowerUps = _settings.InitialMaxPowerUps
         };
 
         Player player2 = new Player
         {
-            Name = "Player 2",
+            Name = _settings.Player2Name,
             X = _gridSize - 2,
             Y = _gridSize - 2,
-            Type = CellType.Player2
+            Type = CellType.Player2,
+            Lives = _settings.InitialLives,
+            InitialBombDamage = _settings.InitialBombDamage,
+            InitialExplosionRadius = _settings.InitialExplosionRadius,
+            InitialMoveDelay = _settings.InitialMoveDelay,
+            InitialMaxBombs = _settings.InitialMaxBombs,
+            InitialMaxPowerUps = _settings.InitialMaxPowerUps
         };
 
         _players.Add(player1);
@@ -129,7 +172,7 @@ public class Engine : ReactiveObject
     public void MovePlayer(int playerIndex, Direction direction)
     {
         if (playerIndex < 0 || playerIndex >= _players.Count) return;
-        if (IsGameOver) return;
+        if (IsGameOver || IsPaused) return;
 
         Player player = _players[playerIndex];
         if (!player.IsAlive) return;
@@ -181,7 +224,7 @@ public class Engine : ReactiveObject
 
     public void PlantBomb(int playerIndex)
     {
-        if (playerIndex < 0 || playerIndex >= _players.Count) return;
+        if (playerIndex < 0 || playerIndex >= _players.Count || IsPaused) return;
 
         var player = _players[playerIndex];
         if (!player.IsAlive) return;
@@ -319,12 +362,21 @@ public class Engine : ReactiveObject
 
     public void Update()
     {
+        if (IsGameOver || IsPaused) return;
+
         UpdateBombs();
         UpdateExplosions();
         CheckPlayerDeaths();
         UpdatePowerUps();
         UpdateScoreDisplay();
         CheckGameOver();
+    }
+
+    public void TogglePause()
+    {
+        if (IsGameOver) return;
+        IsPaused = !IsPaused;
+        UpdateGameStatus(IsPaused ? "Игра на паузе" : "Игра продолжается");
     }
 
     private void UpdatePowerUps()
@@ -401,6 +453,9 @@ public class Engine : ReactiveObject
 
     private void SpawnRandomPowerUp(int x, int y)
     {
+        if (!_settings.EnablePowerUps || _random.Next(100) >= _settings.PowerUpSpawnChance)
+            return;
+        
         var weightedTypes = new List<PowerUpType>
         {
             PowerUpType.Speed, PowerUpType.Speed, PowerUpType.Speed,
@@ -455,12 +510,12 @@ public class Engine : ReactiveObject
 
     private void CheckGameOver()
     {
-        var alivePlayers = _players.Where(p => p.IsAlive).ToList();
+        if (IsGameOver) return;
 
+        var alivePlayers = _players.Where(p => p.IsAlive).ToList();
         if (alivePlayers.Count > 1) return;
 
         IsGameOver = true;
-        _gameTimer?.Stop();
 
         var message = alivePlayers.Count == 1
             ? $"Победитель: {alivePlayers[0].Name}!"

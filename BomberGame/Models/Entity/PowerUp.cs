@@ -52,6 +52,6 @@ public class PowerUp
         PowerUpType.ExplosionRadius => "Радиус взрыва",
         PowerUpType.BombDamage => "Сила взрыва",
         PowerUpType.Life => "Доп. жизнь",
-        _ => "Бустер"
+        _ => "Усиление"
     };
 }

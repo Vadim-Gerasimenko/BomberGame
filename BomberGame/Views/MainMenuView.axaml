@@ -1,0 +1,32 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:BomberGame.ViewModels"
+             x:Class="BomberGame.Views.MainMenuView"
+             x:DataType="vm:MainMenuViewModel">
+
+    <StackPanel VerticalAlignment="Center"
+                HorizontalAlignment="Center"
+                Spacing="15">
+
+        <TextBlock Text="BOMBER GAME"
+                   FontSize="30"
+                   FontWeight="Bold"
+                   HorizontalAlignment="Center"/>
+
+        <Button Content="▶ Играть"
+                Width="200"
+                Command="{Binding PlayCommand}"/>
+
+        <Button Content="📜 Правила"
+                Width="200"
+                Command="{Binding RulesCommand}"/>
+
+        <Button Content="⚙ Настройки"
+                Width="200"
+                Command="{Binding SettingsCommand}"/>
+
+        <Button Content="❌ Выход"
+                Width="200"
+                Command="{Binding ExitCommand}"/>
+    </StackPanel>
+</UserControl>

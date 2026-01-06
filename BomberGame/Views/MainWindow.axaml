@@ -1,109 +1,12 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:vm="using:BomberGame.ViewModels"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        mc:Ignorable="d" d:DesignWidth="400" d:DesignHeight="500"
-        x:Class="BomberGame.Views.MainWindow"
-        x:DataType="vm:MainWindowViewModel"
-        Icon="/Assets/avalonia-logo.ico"
+        xmlns:vm="clr-namespace:BomberGame.ViewModels"
+        x:DataType="vm:RootViewModel"
         Title="BomberGame"
-        KeyDown="OnKeyDown"
         Width="600"
         Height="700"
-        SizeToContent="Manual"
-        WindowStartupLocation="CenterScreen">
+        x:Class="BomberGame.Views.MainWindow"
+        KeyDown="OnKeyDown">
 
-    <Design.DataContext>
-        <vm:MainWindowViewModel />
-    </Design.DataContext>
-
-    <Grid Background="#1E1E1E">
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="*" />
-            <RowDefinition Height="Auto" />
-        </Grid.RowDefinitions>
-
-        <Border Grid.Row="0" Background="#2E8B57" Padding="8">
-            <StackPanel>
-                <TextBlock Text="BOMBER GAME" 
-                           FontSize="24"
-                           FontWeight="Bold"
-                           Foreground="White"
-                           HorizontalAlignment="Center"/>
-                <TextBlock Text="{Binding PlayerScore}"
-                           FontSize="16"
-                           Foreground="White"
-                           HorizontalAlignment="Center"
-                           Margin="0,5,0,0"/>
-                
-                <Grid Margin="0,5,0,0">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="Auto"/>
-                        <ColumnDefinition Width="*"/>
-                    </Grid.ColumnDefinitions>
-                    <StackPanel Grid.Column="0" 
-                                Orientation="Horizontal"
-                                HorizontalAlignment="Right"
-                                Margin="0,0,10,0">
-                        <TextBlock Text="{Binding Player1PowerUps}"
-                                   FontSize="14"
-                                   Foreground="White"/>
-                    </StackPanel>
-            
-                    <TextBlock Grid.Column="1" Text="vs" 
-                               Foreground="White"
-                               FontSize="14"
-                               Margin="10,0"/>
-            
-                    <StackPanel Grid.Column="2" 
-                                Orientation="Horizontal"
-                                HorizontalAlignment="Left"
-                                Margin="10,0,0,0">
-                        <TextBlock Text="{Binding Player2PowerUps}"
-                                   FontSize="14"
-                                   Foreground="White"/>
-                    </StackPanel>
-                </Grid>
-            </StackPanel>
-        </Border>
-
-        <Viewbox Grid.Row="1" Stretch="Uniform" Margin="10">
-            <ItemsControl ItemsSource="{Binding Cells}">
-                <ItemsControl.ItemsPanel>
-                    <ItemsPanelTemplate>
-                        <UniformGrid Columns="13" Rows="13" />
-                    </ItemsPanelTemplate>
-                </ItemsControl.ItemsPanel>
-
-                <ItemsControl.ItemTemplate>
-                    <DataTemplate>
-                        <Border Width="30" Height="30"
-                                Background="{Binding Color}"
-                                BorderBrush="{Binding BorderColor}"
-                                BorderThickness="1"
-                                Margin="0" />
-                    </DataTemplate>
-                </ItemsControl.ItemTemplate>
-            </ItemsControl>
-        </Viewbox>
-
-        <Border Grid.Row="2" Background="#333333" Padding="10">
-            <StackPanel>
-                <TextBlock Text="{Binding GameStatus}"
-                           Foreground="White"
-                           FontSize="14"
-                           HorizontalAlignment="Center"
-                           TextWrapping="Wrap" />
-
-                <TextBlock Text="WASD + Space - Игрок 1 | Стрелки + Enter - Игрок 2 | R - Рестарт"
-                           Foreground="#CCCCCC"
-                           FontSize="11"
-                           HorizontalAlignment="Center"
-                           Margin="0,5,0,0" />
-            </StackPanel>
-        </Border>
-    </Grid>
+    <ContentControl Content="{Binding CurrentView}"/>
 </Window>

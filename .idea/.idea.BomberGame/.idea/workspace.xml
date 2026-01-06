@@ -6,13 +6,15 @@
   <component name="ChangeListManager">
     <list default="true" id="5f4ee71f-ea40-4a74-8b4a-930b60b2f9c0" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.BomberGame/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.BomberGame/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/BomberGame/App.axaml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BomberGame/App.axaml.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/BomberGame/BomberGame.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/BomberGame/BomberGame.csproj" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/BomberGame/Models/Engine/Engine.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BomberGame/Models/Engine/Engine.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/BomberGame/Models/Entity/Bomb.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BomberGame/Models/Entity/Bomb.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/BomberGame/Models/Entity/Player.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BomberGame/Models/Entity/Player.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/BomberGame/Models/Enum/CellType.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BomberGame/Models/Enum/CellType.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/BomberGame/ViewModels/CellViewModel.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BomberGame/ViewModels/CellViewModel.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/BomberGame/ViewModels/MainWindowViewModel.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BomberGame/ViewModels/MainWindowViewModel.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/BomberGame/Models/Entity/PowerUp.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BomberGame/Models/Entity/PowerUp.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/BomberGame/Program.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BomberGame/Program.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/BomberGame/ViewLocator.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BomberGame/ViewLocator.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/BomberGame/ViewModels/MainWindowViewModel.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BomberGame/ViewModels/GameViewModel.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/BomberGame/ViewModels/ViewModelBase.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BomberGame/ViewModels/ViewModelBase.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/BomberGame/Views/MainWindow.axaml" beforeDir="false" afterPath="$PROJECT_DIR$/BomberGame/Views/MainWindow.axaml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/BomberGame/Views/MainWindow.axaml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BomberGame/Views/MainWindow.axaml.cs" afterDir="false" />
     </list>
@@ -29,8 +31,25 @@
   </component>
   <component name="HighlightingSettingsPerFile">
     <setting file="file://$PROJECT_DIR$/BomberGame/Models/Engine/Engine.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/BomberGame/Models/Entity/PowerUp.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/BomberGame/Models/Enum/PowerUpType.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/BomberGame/Models/Settings/GameSettings.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/BomberGame/ViewModels/CellViewModel.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/BomberGame/ViewModels/IKeyboardHandler.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/BomberGame/ViewModels/IPageViewModel.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/BomberGame/ViewModels/MainMenuViewModel.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/BomberGame/ViewModels/RootViewModel.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/BomberGame/ViewModels/RulesViewModel.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/BomberGame/ViewModels/SettingsViewModel.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/BomberGame/Views/GameView.axaml.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/BomberGame/Views/MainMenuView.axaml.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/BomberGame/Views/RulesView.axaml.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/BomberGame/Views/SettingsView.axaml.cs" root0="FORCE_HIGHLIGHTING" />
   </component>
+  <component name="KubernetesApiPersistence">{}</component>
+  <component name="KubernetesApiProvider">{
+  &quot;isMigrated&quot;: true
+}</component>
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 7
@@ -40,17 +59,18 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;.NET Project.BomberGame.executor&quot;: &quot;Run&quot;,
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    ".NET Project.BomberGame.executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "git-widget-placeholder": "main",
+    "nodejs_package_manager_path": "npm",
+    "vue.rearranger.settings.migration": "true"
   }
-}</component>
+}]]></component>
   <component name="RunManager">
     <configuration name="BomberGame" type="DotNetProject" factoryName=".NET Project">
       <option name="EXE_PATH" value="" />
@@ -82,6 +102,7 @@
       <option name="presentableId" value="Default" />
       <updated>1767511789075</updated>
       <workItem from="1767511790337" duration="21642000" />
+      <workItem from="1767676789193" duration="10580000" />
     </task>
     <task id="LOCAL-00001" summary="initial commit">
       <option name="closed" value="true" />
@@ -187,7 +208,15 @@
       <option name="project" value="LOCAL" />
       <updated>1767531023558</updated>
     </task>
-    <option name="localTasksCounter" value="14" />
+    <task id="LOCAL-00014" summary="Fix: fix bug with negative number of lives;">
+      <option name="closed" value="true" />
+      <created>1767623036956</created>
+      <option name="number" value="00014" />
+      <option name="presentableId" value="LOCAL-00014" />
+      <option name="project" value="LOCAL" />
+      <updated>1767623036956</updated>
+    </task>
+    <option name="localTasksCounter" value="15" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -221,7 +250,8 @@
     <MESSAGE value="update game field view" />
     <MESSAGE value="refactor bomb emposion" />
     <MESSAGE value="add destructible wall" />
-    <option name="LAST_COMMIT_MESSAGE" value="add destructible wall" />
+    <MESSAGE value="Fix: fix bug with negative number of lives;" />
+    <option name="LAST_COMMIT_MESSAGE" value="Fix: fix bug with negative number of lives;" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

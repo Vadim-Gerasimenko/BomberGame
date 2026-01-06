@@ -9,19 +9,25 @@ public class Player
 {
     public Guid Id { get; } = Guid.NewGuid();
     public string Name { get; set; } = String.Empty;
+    
+    public int InitialLives { get; set; }
+    public int InitialBombDamage { get; set; }
+    public int InitialExplosionRadius { get; set; }
+    public double InitialMoveDelay { get; set; }
+    public int InitialMaxBombs { get; set; }
+    public int? InitialMaxPowerUps { get; set; }
 
     public int X { get; set; }
     public int Y { get; set; }
     
-    public int BombsCount  => GetEffectiveValue(p => p.Type == PowerUpType.BombCount, 1);
-    public int MaxBombs => GetEffectiveValue(p => p.Type == PowerUpType.BombCount, 3);
-    public int BombDamage => GetEffectiveValue(p => p.Type == PowerUpType.BombDamage, 1);
-    public int ExplosionRadius => GetEffectiveValue(p => p.Type == PowerUpType.ExplosionRadius, 1);
+    public int MaxBombs => GetEffectiveValue(p => p.Type == PowerUpType.BombCount, InitialMaxBombs);
+    public int BombDamage => GetEffectiveValue(p => p.Type == PowerUpType.BombDamage, InitialBombDamage);
+    public int ExplosionRadius => GetEffectiveValue(p => p.Type == PowerUpType.ExplosionRadius, InitialExplosionRadius);
     public double MoveDelay => GetEffectiveMoveDelay();
-    public int Lives { get; set; } = 3;
+    public int Lives { get; set; }
     
     public List<PowerUp> ActivePowerUps { get; } = new();
-    public bool CanAddPowerUp => ActivePowerUps.Count(p => !p.IsExpired && p.Type != PowerUpType.Life) < 3;
+    public bool CanAddPowerUp => InitialMaxPowerUps == null || ActivePowerUps.Count(p => !p.IsExpired && p.Type != PowerUpType.Life) < InitialMaxPowerUps;
 
     public bool IsAlive => Lives > 0;
 
@@ -42,14 +48,14 @@ public class Player
     private double GetEffectiveMoveDelay()
     {
         int speedBonus = ActivePowerUps.Count(p => !p.IsExpired && p.Type == PowerUpType.Speed);
-        return 300 * Math.Pow(0.75, speedBonus);
+        return InitialMoveDelay * Math.Pow(0.75, speedBonus);
     }
     
     public void AddPowerUp(PowerUp powerUp)
     {
         powerUp.CollectedAt = DateTime.Now;
         
-        if (powerUp.Type == PowerUpType.Life && Lives < 3)
+        if (powerUp.Type == PowerUpType.Life && Lives < InitialLives)
             Lives++;
         else if (CanAddPowerUp)
             ActivePowerUps.Add(powerUp);
