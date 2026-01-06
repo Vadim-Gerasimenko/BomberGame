@@ -1,0 +1,265 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:BomberGame.ViewModels"
+             x:Class="BomberGame.Views.RulesView"
+             x:DataType="vm:RulesViewModel">
+
+    <Grid Background="#FFF8E1">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <ScrollViewer Grid.Row="0"
+                      HorizontalScrollBarVisibility="Disabled"
+                      VerticalScrollBarVisibility="Auto">
+            <StackPanel Spacing="20" MaxWidth="800" HorizontalAlignment="Center" Margin="0,20,0,20">
+                <Button Content="← Назад в меню"
+                        Width="200"
+                        Height="45"
+                        Padding="10,13, 0,0"
+                        Background="#D7CCC8"
+                        Foreground="#5D4037"
+                        BorderBrush="#A1887F"
+                        BorderThickness="2"
+                        CornerRadius="8"
+                        FontSize="16"
+                        FontWeight="SemiBold"
+                        HorizontalAlignment="Center"
+                        Command="{Binding BackCommand}">
+                </Button>
+
+                <Border Background="#F5F0E6"
+                        BorderBrush="#D7CCC8"
+                        BorderThickness="2"
+                        CornerRadius="16"
+                        Padding="25">
+                    <StackPanel Spacing="15">
+                        <TextBlock Text="📜 ПРАВИЛА ИГРЫ"
+                                   FontSize="24"
+                                   FontWeight="Bold"
+                                   Foreground="#5D4037"
+                                   HorizontalAlignment="Center" />
+
+
+                        <TextBox IsReadOnly="True"
+                                 BorderThickness="0"
+                                 Background="Transparent"
+                                 Foreground="#5D4037"
+                                 FontSize="15"
+                                 TextWrapping="Wrap"
+                                 AcceptsReturn="True"
+                                 IsHitTestVisible="False"
+                                 MinHeight="200"
+                                 xml:space="preserve">
+🎯 ОСНОВНАЯ ЦЕЛЬ
+Последний выживший игрок побеждает.
+
+🏃 ПЕРЕДВИЖЕНИЕ
+- Игроки ходят по свободным клеткам
+- Обходят бомбы, непроходимые и разрушаемые стены
+- Могут уничтожать разрушаемые стены взрывами
+
+💣 БОМБЫ
+- Ставятся на месте игрока
+- Взрываются через 3 секунды
+- Радиус взрыва: по умолчанию 3 клетки во все стороны
+- Ограниченное количество бомб одновременно
+                                
+💥 ВЗРЫВЫ
+- Проходят через пустые клетки
+- Останавливаются у непроходимых стен
+- Уничтожают разрушаемые стены
+- Отнимают жизни при попадании
+- Уничтожают усиления
+
+✨ УСИЛЕНИЯ
+- Могут выпасть при уничтожении разрушаемых стен
+- Имеют редкость выпадения в зависимости от типа
+- Дают преимущество перед другим игроком
+                                
+🎮 СТРАТЕГИЯ
+- Контролируйте территорию
+- Используйте стены как укрытие
+- Собирайте усиления
+- Не попадайте в тупики
+- Помните о времени взрыва
+                                
+⚠️ ОПАСНОСТИ
+- Можно погибнуть от своей бомбы
+- Не загоняйте себя в угол
+
+🏆 ПОБЕДА
+Когда у противника заканчиваются жизни!
+Или ничья, если оба погибли одновременно.
+                        </TextBox>
+                    </StackPanel>
+                </Border>
+
+                <Border Background="#F5F0E6"
+                        BorderBrush="#D7CCC8"
+                        BorderThickness="2"
+                        CornerRadius="16"
+                        Padding="25">
+                    <StackPanel Spacing="15">
+                        <TextBlock Text="🎮 УПРАВЛЕНИЕ"
+                                   FontSize="18"
+                                   FontWeight="SemiBold"
+                                   Foreground="#795548" />
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="10" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+
+                            <Border Grid.Column="0"
+                                    Background="#FFEBEE"
+                                    BorderBrush="#EF9A9A"
+                                    BorderThickness="1"
+                                    CornerRadius="10"
+                                    Padding="15">
+                                <StackPanel Spacing="8">
+                                    <TextBlock Text="Игрок 1 (Красный)"
+                                               FontWeight="SemiBold"
+                                               Foreground="#D32F2F"
+                                               HorizontalAlignment="Center" />
+                                    <TextBlock Text="W - Вверх"
+                                               Foreground="#5D4037" />
+                                    <TextBlock Text="A - Влево"
+                                               Foreground="#5D4037" />
+                                    <TextBlock Text="S - Вниз"
+                                               Foreground="#5D4037" />
+                                    <TextBlock Text="D - Вправо"
+                                               Foreground="#5D4037" />
+                                    <TextBlock Text="Space - Поставить бомбу"
+                                               Foreground="#5D4037"
+                                               FontWeight="SemiBold"
+                                               Margin="0,5,0,0" />
+                                </StackPanel>
+                            </Border>
+
+                            <Border Grid.Column="2"
+                                    Background="#E3F2FD"
+                                    BorderBrush="#90CAF9"
+                                    BorderThickness="1"
+                                    CornerRadius="10"
+                                    Padding="15">
+                                <StackPanel Spacing="8">
+                                    <TextBlock Text="Игрок 2 (Синий)"
+                                               FontWeight="SemiBold"
+                                               Foreground="#1976D2"
+                                               HorizontalAlignment="Center" />
+                                    <TextBlock Text="↑ - Вверх"
+                                               Foreground="#5D4037" />
+                                    <TextBlock Text="← - Влево"
+                                               Foreground="#5D4037" />
+                                    <TextBlock Text="↓ - Вниз"
+                                               Foreground="#5D4037" />
+                                    <TextBlock Text="→ - Вправо"
+                                               Foreground="#5D4037" />
+                                    <TextBlock Text="Enter - Поставить бомбу"
+                                               Foreground="#5D4037"
+                                               FontWeight="SemiBold"
+                                               Margin="0,5,0,0" />
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <Border Background="#F5F0E6"
+                        BorderBrush="#D7CCC8"
+                        BorderThickness="2"
+                        CornerRadius="16"
+                        Padding="25">
+                    <StackPanel Spacing="15">
+                        <TextBlock Text="✨ УСИЛЕНИЯ"
+                                   FontSize="18"
+                                   FontWeight="SemiBold"
+                                   Foreground="#795548" />
+
+                        <UniformGrid Columns="2" Rows="2" Margin="0,10,0,0">
+                            <Border Background="#E8F5E9"
+                                    BorderBrush="#A5D6A7"
+                                    BorderThickness="1"
+                                    CornerRadius="10"
+                                    Padding="15"
+                                    Margin="5">
+                                <StackPanel Spacing="5">
+                                    <TextBlock Text="⚡ Скорость"
+                                               FontWeight="SemiBold"
+                                               Foreground="#2E7D32"
+                                               HorizontalAlignment="Center" />
+                                    <TextBlock Text="+20% к скорости передвижения"
+                                               FontSize="13"
+                                               Foreground="#5D4037"
+                                               TextWrapping="Wrap"
+                                               TextAlignment="Center" />
+                                </StackPanel>
+                            </Border>
+
+                            <Border Background="#FFF3E0"
+                                    BorderBrush="#FFCC80"
+                                    BorderThickness="1"
+                                    CornerRadius="10"
+                                    Padding="15"
+                                    Margin="5">
+                                <StackPanel Spacing="5">
+                                    <TextBlock Text="💣 Бомбы"
+                                               FontWeight="SemiBold"
+                                               Foreground="#F57C00"
+                                               HorizontalAlignment="Center" />
+                                    <TextBlock Text="+1 к максимальному количеству бомб"
+                                               FontSize="13"
+                                               Foreground="#5D4037"
+                                               TextWrapping="Wrap"
+                                               TextAlignment="Center" />
+                                </StackPanel>
+                            </Border>
+
+                            <Border Background="#FCE4EC"
+                                    BorderBrush="#F48FB1"
+                                    BorderThickness="1"
+                                    CornerRadius="10"
+                                    Padding="15"
+                                    Margin="5">
+                                <StackPanel Spacing="5">
+                                    <TextBlock Text="💥 Радиус"
+                                               FontWeight="SemiBold"
+                                               Foreground="#C2185B"
+                                               HorizontalAlignment="Center" />
+                                    <TextBlock Text="+1 к радиусу взрыва"
+                                               FontSize="13"
+                                               Foreground="#5D4037"
+                                               TextWrapping="Wrap"
+                                               TextAlignment="Center" />
+                                </StackPanel>
+                            </Border>
+
+                            <Border Background="#E3F2FD"
+                                    BorderBrush="#90CAF9"
+                                    BorderThickness="1"
+                                    CornerRadius="10"
+                                    Padding="15"
+                                    Margin="5">
+                                <StackPanel Spacing="5">
+                                    <TextBlock Text="❤️ Жизнь"
+                                               FontWeight="SemiBold"
+                                               Foreground="#1565C0"
+                                               HorizontalAlignment="Center" />
+                                    <TextBlock Text="+1 дополнительная жизнь"
+                                               FontSize="13"
+                                               Foreground="#5D4037"
+                                               TextWrapping="Wrap"
+                                               TextAlignment="Center" />
+                                </StackPanel>
+                            </Border>
+                        </UniformGrid>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

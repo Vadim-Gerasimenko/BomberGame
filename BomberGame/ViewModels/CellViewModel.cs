@@ -1,3 +1,8 @@
+using System;
+using System.Collections.Generic;
+using Avalonia.Media;
+using Avalonia.Media.Imaging;
+using Avalonia.Platform;
 using BomberGame.Models.Enum;
 using ReactiveUI;
 
@@ -7,7 +12,9 @@ public class CellViewModel : ViewModelBase
 {
     private CellType _type;
     private PowerUpType? _powerUpType;
-
+    private Bitmap _iconBitmap;
+    private static readonly Dictionary<string, Bitmap> _imageCache = new();
+    
     public int X { get; init; }
     public int Y { get; init; }
     public int Size { get; init; } = 40;
@@ -19,7 +26,8 @@ public class CellViewModel : ViewModelBase
         {
             this.RaiseAndSetIfChanged(ref _type, value);
             this.RaisePropertyChanged(nameof(Color));
-            this.RaisePropertyChanged(nameof(IconPath));
+            UpdateIconBitmap();
+            this.RaisePropertyChanged(nameof(HasIcon));
         }
     }
 
@@ -30,10 +38,20 @@ public class CellViewModel : ViewModelBase
         {
             this.RaiseAndSetIfChanged(ref _powerUpType, value);
             this.RaisePropertyChanged(nameof(DisplayText));
-            this.RaisePropertyChanged(nameof(IconPath));
+            UpdateIconBitmap();
+            this.RaisePropertyChanged(nameof(HasIcon));
         }
     }
+    
+    public Bitmap IconBitmap
+    {
+        get => _iconBitmap;
+        private set => this.RaiseAndSetIfChanged(ref _iconBitmap, value);
+    }
+    
+    public bool HasIcon => IconBitmap != null;
 
+    
     public string Color => GetColor();
     public string BorderColor => "#000000";
 
@@ -100,22 +118,66 @@ public class CellViewModel : ViewModelBase
             _ => "#FFD700"
         };
     }
-
-    public string IconPath
+    
+    public IBrush BackgroundBrush
     {
         get
         {
-            if (Type == CellType.PowerUp && PowerType.HasValue)
+            return new ImageBrush(new Bitmap("avares://BomberGame/Assets/floor.png"))
             {
-                return $"Assets/powerup_{PowerType.Value.ToString().ToLower()}.png";
-            }
-
-            return Type switch
-            {
-                CellType.Player1 => "Assets/player1.png",
-                CellType.Player2 => "Assets/player2.png",
-                _ => ""
+                Stretch = Stretch.Fill
             };
         }
+    }
+    
+    private void UpdateIconBitmap()
+    {
+        string path = GetIconPath();
+        
+        if (string.IsNullOrEmpty(path) || path.Contains("floor.png"))
+        {
+            IconBitmap = null;
+            return;
+        }
+        
+        if (_imageCache.TryGetValue(path, out var cachedBitmap))
+        {
+            IconBitmap = cachedBitmap;
+            return;
+        }
+        
+        try
+        {
+            var uri = new Uri(path);
+            using var stream = AssetLoader.Open(uri);
+            var bitmap = new Bitmap(stream);
+            
+            _imageCache[path] = bitmap;
+            IconBitmap = bitmap;
+        }
+        catch (Exception ex)
+        {
+            IconBitmap = null;
+        }
+    }
+    
+    private string GetIconPath()
+    {
+        if (Type == CellType.PowerUp && PowerType.HasValue)
+        {
+            return $"avares://BomberGame/Assets/powerup_{PowerType.Value.ToString().ToLower()}.png";
+        }
+
+        return Type switch
+        {
+            CellType.Player1 => "avares://BomberGame/Assets/player1.png",
+            CellType.Player2 => "avares://BomberGame/Assets/player2.png",
+            CellType.Bomb => "avares://BomberGame/Assets/bomb.png",
+            CellType.BlinkingBomb => "avares://BomberGame/Assets/blinking_bomb.png",
+            CellType.Explosion => "avares://BomberGame/Assets/explosion.png",
+            CellType.Wall => "avares://BomberGame/Assets/wall.png",
+            CellType.DestructibleWall => "avares://BomberGame/Assets/destructible_wall.png",
+            _ => "avares://BomberGame/Assets/floor.png"
+        };
     }
 }

@@ -4,29 +4,117 @@
              x:Class="BomberGame.Views.MainMenuView"
              x:DataType="vm:MainMenuViewModel">
 
-    <StackPanel VerticalAlignment="Center"
+    <Grid Background="#FFF8E1">
+        <Border Width="450"
+                Height="500"
+                Background="#F5F0E6"
+                BorderBrush="#D7CCC8"
+                BorderThickness="2"
+                CornerRadius="16"
                 HorizontalAlignment="Center"
-                Spacing="15">
-
-        <TextBlock Text="BOMBER GAME"
-                   FontSize="30"
-                   FontWeight="Bold"
-                   HorizontalAlignment="Center"/>
-
-        <Button Content="▶ Играть"
-                Width="200"
-                Command="{Binding PlayCommand}"/>
-
-        <Button Content="📜 Правила"
-                Width="200"
-                Command="{Binding RulesCommand}"/>
-
-        <Button Content="⚙ Настройки"
-                Width="200"
-                Command="{Binding SettingsCommand}"/>
-
-        <Button Content="❌ Выход"
-                Width="200"
-                Command="{Binding ExitCommand}"/>
-    </StackPanel>
+                VerticalAlignment="Center"
+                Padding="30">
+            
+            <StackPanel HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Spacing="12">
+                
+                <TextBlock Text="💣 BOMBER GAME"
+                           FontSize="32"
+                           FontWeight="Bold"
+                           Foreground="#5D4037"
+                           HorizontalAlignment="Center"
+                           Margin="0,0,0,30"/>
+                
+                <Button Content="▶️ Играть"
+                        Width="220"
+                        Height="45"
+                        Margin="50,0,0,0"
+                        Padding="10,13, 0,0"
+                        Background="#D7CCC8"
+                        Foreground="#5D4037"
+                        BorderBrush="#A1887F"
+                        BorderThickness="2"
+                        CornerRadius="8"
+                        FontSize="16"
+                        FontWeight="SemiBold"
+                        Command="{Binding PlayCommand}">
+                    <Button.Styles>
+                        <Style Selector="Button:pointerover">
+                            <Setter Property="Background" Value="#BCAAA4"/>
+                            <Setter Property="BorderBrush" Value="#8D6E63"/>
+                        </Style>
+                    </Button.Styles>
+                </Button>
+                
+                <Button Content="📜 Правила"
+                        Width="220"
+                        Height="45"
+                        Margin="50,0,0,0"
+                        Padding="10,13, 0,0"
+                        Background="#D7CCC8"
+                        Foreground="#5D4037"
+                        BorderBrush="#A1887F"
+                        BorderThickness="2"
+                        CornerRadius="8"
+                        FontSize="16"
+                        FontWeight="SemiBold"
+                        Command="{Binding RulesCommand}">
+                    <Button.Styles>
+                        <Style Selector="Button:pointerover">
+                            <Setter Property="Background" Value="#BCAAA4"/>
+                            <Setter Property="BorderBrush" Value="#8D6E63"/>
+                        </Style>
+                    </Button.Styles>
+                </Button>
+                
+                <Button Content="⚙️ Настройки"
+                        Width="220"
+                        Height="45"
+                        Margin="50,0,0,0"
+                        Padding="10,13, 0,0"
+                        Background="#D7CCC8"
+                        Foreground="#5D4037"
+                        BorderBrush="#A1887F"
+                        BorderThickness="2"
+                        CornerRadius="8"
+                        FontSize="16"
+                        FontWeight="SemiBold"
+                        Command="{Binding SettingsCommand}">
+                    <Button.Styles>
+                        <Style Selector="Button:pointerover">
+                            <Setter Property="Background" Value="#BCAAA4"/>
+                            <Setter Property="BorderBrush" Value="#8D6E63"/>
+                        </Style>
+                    </Button.Styles>
+                </Button>
+                
+                <Border Height="1"
+                        Background="#D7CCC8"
+                        Margin="0,20,0,20"
+                        HorizontalAlignment="Stretch"/>
+                
+                <Button Content="❌ Выход"
+                        Width="220"
+                        Height="45"
+                        Margin="50,0,0,0"
+                        Padding="10,13, 0,0"
+                        Background="#EF9A9A"
+                        Foreground="#B71C1C"
+                        BorderBrush="#E57373"
+                        BorderThickness="2"
+                        CornerRadius="8"
+                        FontSize="16"
+                        FontWeight="SemiBold"
+                        Command="{Binding ExitCommand}">
+                    <Button.Styles>
+                        <Style Selector="Button:pointerover">
+                            <Setter Property="Background" Value="#E57373"/>
+                            <Setter Property="BorderBrush" Value="#EF5350"/>
+                        </Style>
+                    </Button.Styles>
+                </Button>
+            </StackPanel>
+        </Border>
+    </Grid>
 </UserControl>

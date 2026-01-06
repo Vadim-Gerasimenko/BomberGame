@@ -306,7 +306,7 @@ public class Engine : ReactiveObject
                 _grid[x, y] = CellType.Empty;
                 AddExplosion(x, y, bomb.OwnerId);
 
-                if (_random.Next(100) < 30)
+                if (_random.Next(100) < _settings.PowerUpSpawnChance)
                     SpawnRandomPowerUp(x, y);
                 break;
             }

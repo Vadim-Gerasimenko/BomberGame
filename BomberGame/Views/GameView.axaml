@@ -4,25 +4,29 @@
              x:Class="BomberGame.Views.GameView"
              x:DataType="vm:GameViewModel">
     <Grid>
-        <Grid Background="#1E1E1E">
+        <Grid Background="#FFF8E1">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="*" />
                 <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
 
-            <Border Grid.Row="0" Background="#2E8B57" Padding="8">
+            <Border Grid.Row="0" 
+                    Background="#F5F0E6"
+                    BorderBrush="#D7CCC8"
+                    BorderThickness="0,0,0,2"
+                    Padding="15">
                 <StackPanel>
                     <TextBlock Text="BOMBER GAME"
                                FontSize="24"
                                FontWeight="Bold"
-                               Foreground="White"
+                               Foreground="#5D4037"
                                HorizontalAlignment="Center" />
                     <TextBlock Text="{Binding PlayerScore}"
                                FontSize="16"
-                               Foreground="White"
+                               Foreground="#795548"
                                HorizontalAlignment="Center"
-                               Margin="0,5,0,0" />
+                               Margin="0,5,0,10" />
 
                     <Grid Margin="0,5,0,0">
                         <Grid.ColumnDefinitions>
@@ -30,34 +34,45 @@
                             <ColumnDefinition Width="Auto" />
                             <ColumnDefinition Width="*" />
                         </Grid.ColumnDefinitions>
-                        
-                        <StackPanel Grid.Column="0" 
-                                    Orientation="Horizontal" 
+
+                        <StackPanel Grid.Column="0"
+                                    Orientation="Horizontal"
                                     HorizontalAlignment="Left"
                                     VerticalAlignment="Center">
                             <Button Content="⏸ Пауза"
                                     Command="{Binding PauseCommand}"
-                                    Background="Transparent"
-                                    BorderThickness="0"
-                                    Foreground="White"
+                                    Width="100"
+                                    Height="30"
+                                    Padding="10,10, 0,0"
+                                    Background="#D7CCC8"
+                                    Foreground="#5D4037"
+                                    BorderBrush="#A1887F"
+                                    BorderThickness="1"
+                                    CornerRadius="6"
                                     FontSize="12"
-                                    Padding="8,4"
-                                    Cursor="Hand"
-                                    ToolTip.Tip="Пауза игры (Escape или P)"/>
+                                    HorizontalAlignment="Left"
+                                    VerticalAlignment="Center">
+                                <Button.Styles>
+                                    <Style Selector="Button:pointerover">
+                                        <Setter Property="Background" Value="#BCAAA4" />
+                                        <Setter Property="BorderBrush" Value="#8D6E63" />
+                                    </Style>
+                                </Button.Styles>
+                            </Button>
                         </StackPanel>
-                        
+
                         <StackPanel Grid.Column="0"
                                     Orientation="Horizontal"
                                     HorizontalAlignment="Right"
                                     Margin="0,0,10,0">
                             <TextBlock Text="{Binding Player1PowerUps}"
                                        FontSize="14"
-                                       Foreground="White" />
+                                       Foreground="#795548" />
                         </StackPanel>
 
                         <TextBlock Grid.Column="1" Text="vs"
-                                   Foreground="White"
-                                   FontSize="14"
+                                   Foreground="#8D6E63"
+                                   FontSize="16"
                                    Margin="10,0" />
 
                         <StackPanel Grid.Column="2"
@@ -66,13 +81,12 @@
                                     Margin="10,0,0,0">
                             <TextBlock Text="{Binding Player2PowerUps}"
                                        FontSize="14"
-                                       Foreground="White" />
+                                       Foreground="#795548" />
                         </StackPanel>
                     </Grid>
                 </StackPanel>
             </Border>
-
-            <ScrollViewer Grid.Row="1" 
+            <ScrollViewer Grid.Row="1"
                           HorizontalScrollBarVisibility="Auto"
                           VerticalScrollBarVisibility="Auto"
                           Margin="10">
@@ -81,103 +95,212 @@
                               VerticalAlignment="Center">
                     <ItemsControl.ItemsPanel>
                         <ItemsPanelTemplate>
-                            <UniformGrid 
+                            <UniformGrid
                                 Columns="{Binding GridSize}"
                                 Rows="{Binding GridSize}" />
                         </ItemsPanelTemplate>
                     </ItemsControl.ItemsPanel>
-                    
+
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
-                            <Border 
-                                Width="{Binding Size}"
-                                Height="{Binding Size}"
-                                Background="{Binding Color}"
-                                BorderBrush="{Binding BorderColor}"
-                                BorderThickness="1"
-                                Margin="1" />
+                            <Grid Width="{Binding Size}"
+                                  Height="{Binding Size}">
+                                <Border Width="{Binding Size}"
+                                        Height="{Binding Size}"
+                                        ZIndex="0">
+                                    <Border.Background>
+                                        <ImageBrush Source="avares://BomberGame/Assets/floor.png" Stretch="Fill" />
+                                    </Border.Background>
+                                </Border>
+
+                                <Border Width="{Binding Size}"
+                                        Height="{Binding Size}"
+                                        BorderBrush="#444"
+                                        BorderThickness="1"
+                                        Background="Transparent"
+                                        ZIndex="1">
+                                    <Image Source="{Binding IconBitmap}"
+                                           Stretch="Uniform"
+                                           Margin="4"
+                                           IsVisible="{Binding HasIcon}" />
+                                </Border>
+                            </Grid>
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
             </ScrollViewer>
-
-            <Border Grid.Row="2" Background="#333333" Padding="10">
+            <Border Grid.Row="2"
+                    Background="#F5F0E6"
+                    BorderBrush="#D7CCC8"
+                    BorderThickness="0,2,0,0"
+                    Padding="15">
                 <StackPanel>
                     <TextBlock Text="{Binding GameStatus}"
-                               Foreground="White"
+                               Foreground="#5D4037"
                                FontSize="14"
                                HorizontalAlignment="Center"
                                TextWrapping="Wrap" />
 
                     <TextBlock Text="WASD + Space - Игрок 1 | Стрелки + Enter - Игрок 2"
-                               Foreground="#CCCCCC"
-                               FontSize="11"
+                               Foreground="#8D6E63"
+                               FontSize="12"
                                HorizontalAlignment="Center"
-                               Margin="0,5,0,0" />
+                               Margin="0,8,0,0" />
                 </StackPanel>
             </Border>
         </Grid>
-        
         <Border IsVisible="{Binding IsPauseMenuVisible}"
-                Background="#AA000000"
+                Background="#AA5D4037"
                 ZIndex="100">
-            <StackPanel HorizontalAlignment="Center"
-                        VerticalAlignment="Center"
-                        Background="#333"
-                        Spacing="20">
-                <TextBlock Text="{Binding PauseText}"
-                           FontSize="24"
-                           Foreground="White"
-                           FontWeight="Bold"
-                           TextAlignment="Center"/>
-                <Button Content="▶ Продолжить"
-                        Command="{Binding ResumeCommand}"
-                        Background="#2E8B57"
-                        Foreground="White"
-                        FontSize="16"
-                        Padding="15,10"
-                        MinWidth="200"/>
-                <Button Content="🔄 Перезапустить"
-                        Command="{Binding PlayAgainCommand}"
-                        Background="#FFA500"
-                        Foreground="White"
-                        FontSize="16"
-                        Padding="15,10"
-                        MinWidth="200"/>
-                <Button Content="🏠 Выйти в меню"
-                        Command="{Binding ExitCommand}"
-                        Background="#555"
-                        Foreground="White"
-                        FontSize="16"
-                        Padding="15,10"
-                        MinWidth="200"/>
-            </StackPanel>
+            <Border Width="400"
+                    Height="420"
+                    Background="#F5F0E6"
+                    BorderBrush="#D7CCC8"
+                    BorderThickness="2"
+                    CornerRadius="16"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Padding="30">
+                <StackPanel HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            Spacing="15">
+                    <TextBlock Text="⏸ ПАУЗА"
+                               FontSize="28"
+                               FontWeight="Bold"
+                               Foreground="#5D4037"
+                               HorizontalAlignment="Center"
+                               Margin="0,0,0,10" />
+
+                    <Button Content="▶ Продолжить"
+                            Width="220"
+                            Height="45"
+                            Padding="10,13, 0,0"
+                            Background="#81C784"
+                            Foreground="#1B5E20"
+                            BorderBrush="#66BB6A"
+                            BorderThickness="2"
+                            CornerRadius="8"
+                            FontSize="16"
+                            FontWeight="SemiBold"
+                            Command="{Binding ResumeCommand}">
+                        <Button.Styles>
+                            <Style Selector="Button:pointerover">
+                                <Setter Property="Background" Value="#66BB6A" />
+                                <Setter Property="BorderBrush" Value="#4CAF50" />
+                            </Style>
+                        </Button.Styles>
+                    </Button>
+
+                    <Button Content="🔄 Перезапустить"
+                            Width="220"
+                            Height="45"
+                            Padding="10,13, 0,0"
+                            Background="#FFB74D"
+                            Foreground="#E65100"
+                            BorderBrush="#FFA726"
+                            BorderThickness="2"
+                            CornerRadius="8"
+                            FontSize="16"
+                            FontWeight="SemiBold"
+                            Command="{Binding PlayAgainCommand}">
+                        <Button.Styles>
+                            <Style Selector="Button:pointerover">
+                                <Setter Property="Background" Value="#FFA726" />
+                                <Setter Property="BorderBrush" Value="#FF9800" />
+                            </Style>
+                        </Button.Styles>
+                    </Button>
+
+                    <Button Content="🏠 Выйти в меню"
+                            Width="220"
+                            Height="45"
+                            Padding="10,13, 0,0"
+                            Background="#D7CCC8"
+                            Foreground="#5D4037"
+                            BorderBrush="#A1887F"
+                            BorderThickness="2"
+                            CornerRadius="8"
+                            FontSize="16"
+                            FontWeight="SemiBold"
+                            Command="{Binding ExitCommand}">
+                        <Button.Styles>
+                            <Style Selector="Button:pointerover">
+                                <Setter Property="Background" Value="#BCAAA4" />
+                                <Setter Property="BorderBrush" Value="#8D6E63" />
+                            </Style>
+                        </Button.Styles>
+                    </Button>
+                </StackPanel>
+            </Border>
         </Border>
-        
+
         <Border IsVisible="{Binding IsGameOverVisible}"
-                Background="#AA000000"
+                Background="#AA5D4037"
                 ZIndex="10">
-            <StackPanel HorizontalAlignment="Center"
-                        VerticalAlignment="Center"
-                        Background="#222"
-                        Spacing="15"
-                        Width="300">
-                <TextBlock Text="{Binding GameOverText}"
-                           FontSize="20"
-                           Foreground="White"
-                           TextAlignment="Center"
-                           TextWrapping="Wrap" />
-                <Button Content="Играть снова"
-                        Command="{Binding PlayAgainCommand}"
-                        Background="#2E8B57"
-                        Foreground="White"
-                        Padding="10" />
-                <Button Content="Выйти в меню"
-                        Command="{Binding ExitCommand}"
-                        Background="#555"
-                        Foreground="White"
-                        Padding="10" />
-            </StackPanel>
+            <Border Width="450"
+                    Height="380"
+                    Background="#F5F0E6"
+                    BorderBrush="#D7CCC8"
+                    BorderThickness="2"
+                    CornerRadius="16"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Padding="30">
+                <StackPanel HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            Spacing="20">
+                    <TextBlock Text="{Binding GameOverText}"
+                               FontSize="26"
+                               FontWeight="Bold"
+                               Foreground="#5D4037"
+                               TextWrapping="Wrap"
+                               TextAlignment="Center"
+                               MaxWidth="350"
+                               HorizontalAlignment="Center" />
+
+                    <Button Content="🔄 Играть снова"
+                            Width="220"
+                            Height="45"
+                            Background="#81C784"
+                            Foreground="#1B5E20"
+                            Margin="20,0,0,0"
+                            Padding="10,13,0,0"
+                            BorderBrush="#66BB6A"
+                            BorderThickness="2"
+                            CornerRadius="8"
+                            FontSize="16"
+                            FontWeight="SemiBold"
+                            Command="{Binding PlayAgainCommand}">
+                        <Button.Styles>
+                            <Style Selector="Button:pointerover">
+                                <Setter Property="Background" Value="#66BB6A" />
+                                <Setter Property="BorderBrush" Value="#4CAF50" />
+                            </Style>
+                        </Button.Styles>
+                    </Button>
+
+                    <Button Content="🏠 Выйти в меню"
+                            Width="220"
+                            Height="45"
+                            Background="#D7CCC8"
+                            Foreground="#5D4037"
+                            Margin="20,0,0,0"
+                            Padding="10,13,0,0"
+                            BorderBrush="#A1887F"
+                            BorderThickness="2"
+                            CornerRadius="8"
+                            FontSize="16"
+                            FontWeight="SemiBold"
+                            Command="{Binding ExitCommand}">
+                        <Button.Styles>
+                            <Style Selector="Button:pointerover">
+                                <Setter Property="Background" Value="#BCAAA4" />
+                                <Setter Property="BorderBrush" Value="#8D6E63" />
+                            </Style>
+                        </Button.Styles>
+                    </Button>
+                </StackPanel>
+            </Border>
         </Border>
     </Grid>
 </UserControl>

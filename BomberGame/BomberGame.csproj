@@ -22,8 +22,14 @@
     </ItemGroup>
 
     <ItemGroup>
-      <Compile Update="Views\RulesView.axaml.cs">
+      <Compile Update="Views\Rules.axaml.cs">
         <DependentUpon>RulesViewView.axaml</DependentUpon>
       </Compile>
+    </ItemGroup>
+
+    <ItemGroup>
+        <Content Include="Assets\**">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </Content>
     </ItemGroup>
 </Project>

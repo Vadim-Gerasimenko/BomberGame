@@ -19,9 +19,9 @@ public class GameSettings : ReactiveObject
     private int? _initialMaxPowerUps = 3;
     
     private bool _enablePowerUps = true;
-    private double _powerUpSpawnChance = 40;
+    private int _powerUpSpawnChance = 30;
     
-    public int GridSize 
+    public int GridSize
     {
         get => _gridSize;
         set => this.RaiseAndSetIfChanged(ref _gridSize, Math.Max(9, Math.Min(25, value)));
@@ -90,7 +90,7 @@ public class GameSettings : ReactiveObject
         set => this.RaiseAndSetIfChanged(ref _enablePowerUps, value);
     }
     
-    public double PowerUpSpawnChance
+    public int PowerUpSpawnChance
     {
         get => _powerUpSpawnChance;
         set => this.RaiseAndSetIfChanged(ref _powerUpSpawnChance, Math.Max(0, Math.Min(100, value)));
@@ -108,7 +108,7 @@ public class GameSettings : ReactiveObject
         InitialMoveDelay = 300;
         InitialMaxBombs = 3;
         EnablePowerUps = true;
-        PowerUpSpawnChance = 40;
+        PowerUpSpawnChance = 30;
     }
     
     public GameSettings Clone()
