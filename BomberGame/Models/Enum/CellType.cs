@@ -8,6 +8,7 @@ public enum CellType
     Bomb,
     BlinkingBomb,
     Explosion,
+    PowerUp,
     Player1,
     Player2
 }
