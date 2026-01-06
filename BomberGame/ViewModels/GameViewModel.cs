@@ -22,6 +22,9 @@ public class GameViewModel : ViewModelBase, IPageViewModel, IKeyboardHandler
 
     private bool _isGameOverVisible;
     private string _gameOverText = "";
+    
+    public int GridSize => _gameSettings.GridSize;
+    public int CellSize => _gameSettings.CellSize;
 
     public bool IsGameOverVisible
     {
@@ -55,9 +58,6 @@ public class GameViewModel : ViewModelBase, IPageViewModel, IKeyboardHandler
 
     public ReactiveCommand<Unit, Unit> PauseCommand { get; }
     public ReactiveCommand<Unit, Unit> ResumeCommand { get; }
-
-    public int GridSize => _gameSettings.GridSize;
-    public int CellSize => _gameSettings.CellSize;
 
     private Engine _engine;
     private DispatcherTimer _timer;
@@ -198,6 +198,7 @@ public class GameViewModel : ViewModelBase, IPageViewModel, IKeyboardHandler
         IsPauseMenuVisible = false;
         IsGameOverVisible = false;
 
+        Cells.Clear();
         SubscribeToEngineEvents();
         InitializeGrid();
         StartGameLoop();

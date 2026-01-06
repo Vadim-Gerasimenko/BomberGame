@@ -6,7 +6,7 @@ namespace BomberGame.Models.Settings;
 public class GameSettings : ReactiveObject
 {
     private int _gridSize = 13;
-    private int _cellSize = 40;
+    private int _cellSize = 35;
 
     private string _player1Name = "Player 1";
     private string _player2Name = "Player 2";
@@ -19,7 +19,7 @@ public class GameSettings : ReactiveObject
     private int? _initialMaxPowerUps = 3;
     
     private bool _enablePowerUps = true;
-    private double _powerUpSpawnChance = 30;
+    private double _powerUpSpawnChance = 40;
     
     public int GridSize 
     {
@@ -100,13 +100,15 @@ public class GameSettings : ReactiveObject
     {
         Player1Name = "Player 1";
         Player2Name = "Player 2";
+        GridSize = 13;
+        CellSize = 35;
         InitialLives = 3;
         InitialBombDamage = 1;
         InitialExplosionRadius = 1;
         InitialMoveDelay = 300;
         InitialMaxBombs = 3;
         EnablePowerUps = true;
-        PowerUpSpawnChance = 30;
+        PowerUpSpawnChance = 40;
     }
     
     public GameSettings Clone()
