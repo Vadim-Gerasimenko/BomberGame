@@ -18,6 +18,9 @@ public class GameViewModel : ViewModelBase, IPageViewModel, IKeyboardHandler
     private readonly RootViewModel _root;
     private readonly GameSettings _gameSettings;
     
+    private readonly InputManager _inputManager = new();
+    private DispatcherTimer _inputTimer;
+    
     public void ExitToMenu() => _root.ShowMenu();
 
     private bool _isGameOverVisible;
@@ -124,34 +127,62 @@ public class GameViewModel : ViewModelBase, IPageViewModel, IKeyboardHandler
 
         SubscribeToEngineEvents();
         InitializeGrid();
+        StartInputRegister();
         StartGameLoop();
+    }
+
+    private void StartInputRegister()
+    {
+        _inputTimer = new DispatcherTimer
+        {
+            Interval = TimeSpan.FromMilliseconds(16)
+        };
+        _inputTimer.Tick += ProcessInput;
+        _inputTimer.Start();
     }
 
     public void OnKeyDown(KeyEventArgs e)
     {
-        if (_isGameOverVisible) return;
+        _inputManager.KeyDown(e.Key);
+    }
 
-        switch (e.Key)
-        {
-            case Key.W: _engine.MovePlayer(0, Direction.Up); break;
-            case Key.S: _engine.MovePlayer(0, Direction.Down); break;
-            case Key.A: _engine.MovePlayer(0, Direction.Left); break;
-            case Key.D: _engine.MovePlayer(0, Direction.Right); break;
-            case Key.Space: _engine.PlantBomb(0); break;
+    public void OnKeyUp(KeyEventArgs e)
+    {
+        _inputManager.KeyUp(e.Key);
+    }
 
-            case Key.Up: _engine.MovePlayer(1, Direction.Up); break;
-            case Key.Down: _engine.MovePlayer(1, Direction.Down); break;
-            case Key.Left: _engine.MovePlayer(1, Direction.Left); break;
-            case Key.Right: _engine.MovePlayer(1, Direction.Right); break;
-            case Key.Enter: _engine.PlantBomb(1); break;
-        }
+    private void ProcessInput(object? sender, EventArgs e)
+    {
+        if (_isGameOverVisible || _engine.IsPaused) return;
 
-        UpdateGrid();
+        if (_inputManager.IsKeyPressed(Key.W))
+            MovePlayer(0, Direction.Up);
+        if (_inputManager.IsKeyPressed(Key.S))
+            MovePlayer(0, Direction.Down);
+        if (_inputManager.IsKeyPressed(Key.A))
+            MovePlayer(0, Direction.Left);
+        if (_inputManager.IsKeyPressed(Key.D))
+            MovePlayer(0, Direction.Right);
+        if (_inputManager.IsKeyPressed(Key.Space))
+            PlantBomb(0);
+    
+        if (_inputManager.IsKeyPressed(Key.Up))
+            MovePlayer(1, Direction.Up);
+        if (_inputManager.IsKeyPressed(Key.Down))
+            MovePlayer(1, Direction.Down);
+        if (_inputManager.IsKeyPressed(Key.Left))
+           MovePlayer(1, Direction.Left);
+        if (_inputManager.IsKeyPressed(Key.Right))
+            MovePlayer(1, Direction.Right);
+        if (_inputManager.IsKeyPressed(Key.Enter))
+            PlantBomb(1);
     }
 
     private void OnGameOver()
     {
+        _inputTimer.Stop();
         _timer?.Stop();
+        _inputManager.Clear();
     }
 
     private void InitializeGrid()
@@ -173,9 +204,15 @@ public class GameViewModel : ViewModelBase, IPageViewModel, IKeyboardHandler
         }
     }
 
-    public void MovePlayer(int playerIndex, Direction direction)
+    private void MovePlayer(int playerIndex, Direction direction)
     {
         _engine.MovePlayer(playerIndex, direction);
+        UpdateGrid();
+    }
+
+    private void PlantBomb(int playerIndex)
+    {
+        _engine.PlantBomb(playerIndex);
         UpdateGrid();
     }
 
@@ -192,7 +229,7 @@ public class GameViewModel : ViewModelBase, IPageViewModel, IKeyboardHandler
         }
     }
 
-    public void Restart()
+    private void Restart()
     {
         _engine = new Engine(_gameSettings);
         IsPauseMenuVisible = false;
@@ -201,7 +238,9 @@ public class GameViewModel : ViewModelBase, IPageViewModel, IKeyboardHandler
         Cells.Clear();
         SubscribeToEngineEvents();
         InitializeGrid();
+        StartInputRegister();
         StartGameLoop();
+        
         GameStatus = "Игра перезапущена!";
         UpdatePowerUpDisplay();
     }
@@ -279,6 +318,5 @@ public class GameViewModel : ViewModelBase, IPageViewModel, IKeyboardHandler
         GameOverText = alivePlayers.Count == 1 ? $"Победитель: {alivePlayers[0].Name}!" : "Ничья!";
         IsPauseMenuVisible = false;
         IsGameOverVisible = true;
-        _timer?.Stop();
     }
 }

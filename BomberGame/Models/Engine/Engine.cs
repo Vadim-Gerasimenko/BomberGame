@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using Avalonia.Threading;
 using BomberGame.Models.Entity;
 using BomberGame.Models.Enum;
@@ -455,7 +456,7 @@ public class Engine : ReactiveObject
     {
         if (!_settings.EnablePowerUps || _random.Next(100) >= _settings.PowerUpSpawnChance)
             return;
-        
+
         var weightedTypes = new List<PowerUpType>
         {
             PowerUpType.Speed, PowerUpType.Speed, PowerUpType.Speed,

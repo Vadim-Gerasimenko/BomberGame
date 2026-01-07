@@ -164,6 +164,7 @@
                                 <RowDefinition Height="Auto"/>
                                 <RowDefinition Height="Auto"/>
                                 <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
                             </Grid.RowDefinitions>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*"/>
@@ -265,7 +266,7 @@
                                       Margin="0,15,0,0"/>
                             
                             <TextBlock Grid.Row="5" Grid.Column="0" 
-                                       Text="Макс. бомб:" 
+                                       Text="Максимальное количество бомб:" 
                                        Foreground="#6D4C41"
                                        FontSize="14"
                                        VerticalAlignment="Center"
@@ -281,6 +282,29 @@
                                       CornerRadius="6"
                                       Padding="8,6"
                                       Margin="0,15,0,0"/>
+                            <TextBlock Grid.Row="6" Grid.Column="0" 
+                                       Text="Скорость игрока:" 
+                                       Foreground="#6D4C41"
+                                       FontSize="14"
+                                       VerticalAlignment="Center"
+                                       Margin="0,15,0,0"/>
+                            <ComboBox Grid.Row="6" Grid.Column="1"
+                                      ItemsSource="{Binding SpeedOptions}"
+                                      SelectedItem="{Binding CurrentSettings.InitialMoveDelay}"
+                                      Height="40"
+                                      Background="White"
+                                      Foreground="#3E2723"
+                                      BorderBrush="#BCAAA4"
+                                      BorderThickness="1"
+                                      CornerRadius="6"
+                                      Padding="8,6"
+                                      Margin="0,15,0,0">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate DataType="system:Double">
+                                        <TextBlock Text="{Binding StringFormat='Задержка: {0} мс'}" Padding="5"/>
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
                         </Grid>
                     </StackPanel>
                 </Border>

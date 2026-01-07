@@ -9,6 +9,7 @@
         MinHeight="700"
         x:Class="BomberGame.Views.MainWindow"
         KeyDown="OnKeyDown"
+        KeyUp="OnKeyUp"
         Background="#FFF8E1"
         FontFamily="Segoe UI">
     
