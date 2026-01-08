@@ -53,7 +53,6 @@ public class CellViewModel : ViewModelBase
 
     
     public string Color => GetColor();
-    public string BorderColor => "#000000";
 
     private string GetColor()
     {
@@ -117,17 +116,6 @@ public class CellViewModel : ViewModelBase
             PowerUpType.Life => "#FF69B4",
             _ => "#FFD700"
         };
-    }
-    
-    public IBrush BackgroundBrush
-    {
-        get
-        {
-            return new ImageBrush(new Bitmap("avares://BomberGame/Assets/floor.png"))
-            {
-                Stretch = Stretch.Fill
-            };
-        }
     }
     
     private void UpdateIconBitmap()

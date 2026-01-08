@@ -9,8 +9,9 @@ public class Player
 {
     public Guid Id { get; } = Guid.NewGuid();
     public string Name { get; set; } = String.Empty;
-    
-    public int InitialLives { get; set; }
+
+    public int InitialLives
+    { get; set; }
     public int InitialBombDamage { get; set; }
     public int InitialExplosionRadius { get; set; }
     public double InitialMoveDelay { get; set; }
@@ -25,7 +26,7 @@ public class Player
     public int ExplosionRadius => GetEffectiveValue(p => p.Type == PowerUpType.ExplosionRadius, InitialExplosionRadius);
     public double MoveDelay => GetEffectiveMoveDelay();
     public int Lives { get; set; }
-    
+
     public List<PowerUp> ActivePowerUps { get; } = new();
     public bool CanAddPowerUp => InitialMaxPowerUps == null || ActivePowerUps.Count(p => !p.IsExpired && p.Type != PowerUpType.Life) < InitialMaxPowerUps;
 

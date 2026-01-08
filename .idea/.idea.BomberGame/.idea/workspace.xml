@@ -5,13 +5,14 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="5f4ee71f-ea40-4a74-8b4a-930b60b2f9c0" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/.idea.BomberGame/.idea/.name" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.BomberGame/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.BomberGame/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/BomberGame/App.axaml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BomberGame/App.axaml.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/BomberGame/BomberGame.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/BomberGame/BomberGame.csproj" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/BomberGame/Models/Engine/Engine.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BomberGame/Models/Engine/Engine.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/BomberGame/ViewModels/GameViewModel.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BomberGame/ViewModels/GameViewModel.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/BomberGame/Models/Entity/Player.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BomberGame/Models/Entity/Player.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/BomberGame/ViewModels/CellViewModel.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BomberGame/ViewModels/CellViewModel.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/BomberGame/Views/MainMenuView.axaml" beforeDir="false" afterPath="$PROJECT_DIR$/BomberGame/Views/MainMenuView.axaml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/BomberGame/Views/MainWindow.axaml" beforeDir="false" afterPath="$PROJECT_DIR$/BomberGame/Views/MainWindow.axaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/BomberGame/Views/MainWindow.axaml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BomberGame/Views/MainWindow.axaml.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/BomberGame/Views/SettingsView.axaml" beforeDir="false" afterPath="$PROJECT_DIR$/BomberGame/Views/SettingsView.axaml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -29,6 +30,7 @@
     <setting file="file://$PROJECT_DIR$/BomberGame/Models/Entity/PowerUp.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/BomberGame/Models/Enum/PowerUpType.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/BomberGame/Models/Settings/GameSettings.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/BomberGame/Models/SoundManager.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/BomberGame/ViewModels/CellViewModel.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/BomberGame/ViewModels/IKeyboardHandler.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/BomberGame/ViewModels/IPageViewModel.cs" root0="FORCE_HIGHLIGHTING" />
@@ -99,7 +101,8 @@
       <updated>1767511789075</updated>
       <workItem from="1767511790337" duration="21642000" />
       <workItem from="1767676789193" duration="13561000" />
-      <workItem from="1767761851337" duration="4614000" />
+      <workItem from="1767761851337" duration="8414000" />
+      <workItem from="1767855149524" duration="4381000" />
     </task>
     <task id="LOCAL-00001" summary="initial commit">
       <option name="closed" value="true" />
@@ -229,7 +232,15 @@
       <option name="project" value="LOCAL" />
       <updated>1767709434912</updated>
     </task>
-    <option name="localTasksCounter" value="17" />
+    <task id="LOCAL-00017" summary="create input manager for synchronize players">
+      <option name="closed" value="true" />
+      <created>1767770932365</created>
+      <option name="number" value="00017" />
+      <option name="presentableId" value="LOCAL-00017" />
+      <option name="project" value="LOCAL" />
+      <updated>1767770932365</updated>
+    </task>
+    <option name="localTasksCounter" value="18" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -266,7 +277,8 @@
     <MESSAGE value="Fix: fix bug with negative number of lives;" />
     <MESSAGE value="add menu with basic settings" />
     <MESSAGE value="add icons to the game and improve the visual design of the menu" />
-    <option name="LAST_COMMIT_MESSAGE" value="add icons to the game and improve the visual design of the menu" />
+    <MESSAGE value="create input manager for synchronize players" />
+    <option name="LAST_COMMIT_MESSAGE" value="create input manager for synchronize players" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

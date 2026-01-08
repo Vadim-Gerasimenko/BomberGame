@@ -139,6 +139,7 @@ public class Engine : ReactiveObject
             X = 1,
             Y = 1,
             Type = CellType.Player1,
+            InitialLives = _settings.InitialLives,
             Lives = _settings.InitialLives,
             InitialBombDamage = _settings.InitialBombDamage,
             InitialExplosionRadius = _settings.InitialExplosionRadius,
@@ -153,6 +154,7 @@ public class Engine : ReactiveObject
             X = _gridSize - 2,
             Y = _gridSize - 2,
             Type = CellType.Player2,
+            InitialLives = _settings.InitialLives,
             Lives = _settings.InitialLives,
             InitialBombDamage = _settings.InitialBombDamage,
             InitialExplosionRadius = _settings.InitialExplosionRadius,
@@ -386,21 +388,13 @@ public class Engine : ReactiveObject
         {
             player.CleanupExpiredPowerUps();
         }
-
-        UpdatePowerUpStatus();
-    }
-
-    private void UpdatePowerUpStatus()
-    {
-        string powerUpInfo =
-            $"{_players[0].Name}: {_players[0].GetActivePowerUpsString()} | {_players[1].Name}: {_players[1].GetActivePowerUpsString()}";
     }
 
     private void CheckPowerUpPickup(Player player)
     {
         if (!_powerUps.TryGetValue((player.X, player.Y), out var powerUp) || !powerUp.IsActive) return;
 
-        if (powerUp.Type == PowerUpType.Life && player.Lives >= 3)
+        if (powerUp.Type == PowerUpType.Life && player.Lives >= _settings.InitialLives)
         {
             UpdateGameStatus($"{player.Name} не может подобрать доп. жизнь!");
             _powerUps.Remove((player.X, player.Y));
@@ -482,7 +476,7 @@ public class Engine : ReactiveObject
                 continue;
 
             var explosion = _explosions.FirstOrDefault(e => e.X == player.X && e.Y == player.Y);
-            int damage = 1;
+            int damage = _settings.InitialBombDamage;
 
             if (explosion != null && explosion.BombOwnerId.HasValue)
             {
